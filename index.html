@@ -47,7 +47,7 @@ nav a.l[aria-current=page]{color:#0d0f17;background:var(--teal)}
 .go b{font:600 22px Oswald,sans-serif;display:block;margin-bottom:6px;color:var(--teal)}
 .go span{color:var(--mute);font-size:15px}
 .hero{position:relative;min-height:min(88svh,820px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;z-index:-2}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,15,23,.92) 0%,rgba(13,15,23,.55) 42%,rgba(13,15,23,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(13,15,23,0) 38%)}
 .hero .in{padding:0 max(5vw,16px) clamp(36px,6vw,72px);max-width:1240px;width:100%;margin:0 auto}
 .hero h1{font-size:clamp(64px,11vw,148px);font-weight:700;line-height:.9}
@@ -93,7 +93,7 @@ nav a.l[aria-current=page]{color:#0d0f17;background:var(--teal)}
 .files i.o{background:var(--teal);border-color:var(--teal)}
 .reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .reel figure{margin:0;background:rgba(20,23,36,.66);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.reel img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.reel video{display:block;aspect-ratio:16/9;object-fit:cover;width:100%}
 .reel figcaption{padding:12px 14px;font-size:15px}
 .reel figcaption b{font-family:Oswald,sans-serif;font-weight:500;font-size:19px;display:block}
 .routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
@@ -128,6 +128,19 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
 .slot b{font-family:Oswald,sans-serif;font-weight:500;font-size:17px;display:block}
 .slot small{color:var(--mute);font-size:13px}
 .mv{color:var(--teal)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page,footer{position:relative;z-index:1}
+.scan{position:absolute;left:0;right:0;top:0;height:120px;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(69,211,198,.18) 85%,rgba(69,211,198,.9) 99%,transparent);animation:scan 2.2s cubic-bezier(.6,0,.3,1) .2s both}
+@keyframes scan{from{transform:translateY(-130px);opacity:1}to{transform:translateY(min(88svh,820px));opacity:0}}
+.hero .sub,.hero .chips{animation:rise .9s cubic-bezier(.2,1,.3,1) both}
+.hero .sub{animation-delay:1.1s}.hero .chips{animation-delay:1.35s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.mat{opacity:0;clip-path:inset(0 0 100% 0);transition:opacity .5s,clip-path .8s cubic-bezier(.2,1,.3,1)}
+.mat.on{opacity:1;clip-path:inset(0 0 0 0)}
+.slot:hover .th .stamp{animation:glitch .35s steps(2) 2}
+@keyframes glitch{0%{transform:rotate(-8deg)}25%{transform:rotate(-8deg) translate(-2px,1px);text-shadow:2px 0 var(--teal)}50%{transform:rotate(-8deg) translate(2px,-1px);text-shadow:-2px 0 var(--red)}100%{transform:rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.scan{display:none}.mat{opacity:1;clip-path:none;transition:none}.hero .sub,.hero .chips{animation:none}#fx{display:none}}
+
 .ex{margin:0 0 28px;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:grid}
 .snd{grid-area:1/1;justify-self:end;align-self:start;margin:14px;z-index:2;font:600 14px Inter,sans-serif;color:var(--ink);background:rgba(13,15,23,.75);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .snd[aria-pressed=true]{background:var(--teal);color:#0d0f17;border-color:var(--teal)}
@@ -161,11 +174,12 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
 @media(max-width:860px){.two,.db{grid-template-columns:minmax(0,1fr)}.reel,.routes{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.ex figcaption{grid-area:auto;padding-top:16px;background:rgba(13,15,23,.9)}.aff{grid-template-columns:repeat(3,minmax(0,1fr))}.end{grid-template-columns:80px minmax(0,1fr)}}
 @media(max-width:860px){.go{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){nav{gap:6px}nav .brand{margin-right:0;width:100%}nav .nl{width:100%}.hero{min-height:auto;display:block}.hero>img{position:relative;height:56svh;max-height:420px}.hero::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(13,15,23,0) 45%);height:56svh;max-height:420px}.hero .in{margin-top:-40px}.facts{grid-template-columns:minmax(0,1fr)}.ranks span{font-size:17px;padding:10px 0}.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){nav{gap:6px}nav .brand{margin-right:0;width:100%}nav .nl{width:100%}.hero{min-height:auto;display:block}.hero>video{position:relative;height:56svh;max-height:420px}.hero::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(13,15,23,0) 45%);height:56svh;max-height:420px}.hero .in{margin-top:-40px}.facts{grid-template-columns:minmax(0,1fr)}.ranks span{font-size:17px;padding:10px 0}.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 <nav>
   <a class="brand" href="#home"><img src="img/crest.webp" alt="">Kestrel Registry</a>
   <div class="nl"><a class="l" href="#home">Home</a><a class="l" href="#world">The world</a><a class="l" href="#cast">The cast</a><a class="l" href="#footage">Footage</a><a class="l" href="#enroll">How to play</a><a class="l" href="#endings">Endings</a></div>
@@ -173,15 +187,16 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
 
 <div class="page" data-page="home">
 <header class="hero">
-  <img src="img/leonore-anim.webp" alt="Leonore Asch folding space open behind her">
+  <video src="img/leonore-anim.mp4" poster="img/leonore-poster.webp" autoplay muted loop playsinline aria-label="Leonore Asch folding space open behind her"></video>
+  <div class="scan" aria-hidden="true"></div>
   <div class="in">
-    <h1>Class Zero</h1>
+    <h1 class="dec" data-t="Class Zero">Class Zero</h1>
     <p class="sub">Eight students the scanner called useless. One of them is you. Kestrel Academy has never seen Class Zero win.</p>
     <div class="chips">
-      <span class="chip"><b>18</b> characters</span>
-      <span class="chip"><b>15</b> love interests</span>
+      <span class="chip"><b data-n="18">18</b> characters</span>
+      <span class="chip"><b data-n="15">15</b> love interests</span>
       <span class="chip"><b>3</b> ways to play</span>
-      <span class="chip"><b>70+</b> images to find</span>
+      <span class="chip"><b data-n="70" data-s="+">70+</b> images to find</span>
       <span class="chip">18+ on OOC</span>
     </div>
   </div>
@@ -270,9 +285,9 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
     <h2>Recovered footage</h2>
     <p class="lede" style="margin-top:12px">Some files move. These three leaked. The rest are still out there.</p>
     <div class="reel">
-      <figure><img src="img/leonore-anim.webp" alt="Leonore Asch opening a galaxy portal" loading="lazy"><figcaption><b>Leonore Asch</b>Student Council President, S-Rank Space</figcaption></figure>
-      <figure><img src="img/florian-anim.webp" alt="Florian Achterberg holding back a shockwave with a golden barrier" loading="lazy"><figcaption><b>Florian Achterberg</b>Ability Theory, S-Rank (retired)</figcaption></figure>
-      <figure><img src="img/severin-anim.webp" alt="Severin Reznik reaching out as shadows writhe behind him" loading="lazy"><figcaption><b>Severin Reznik</b>Hollow Hand recruiter, wanted</figcaption></figure>
+      <figure><video src="img/leonore-anim.mp4" poster="img/leonore-poster.webp" muted loop playsinline preload="none" class="lazyv" aria-label="Leonore Asch opening a galaxy portal"></video><figcaption><b>Leonore Asch</b>Student Council President, S-Rank Space</figcaption></figure>
+      <figure><video src="img/florian-anim.mp4" poster="img/florian-poster.webp" muted loop playsinline preload="none" class="lazyv" aria-label="Florian Achterberg holding back a shockwave with a golden barrier"></video><figcaption><b>Florian Achterberg</b>Ability Theory, S-Rank (retired)</figcaption></figure>
+      <figure><video src="img/severin-anim.mp4" poster="img/severin-poster.webp" muted loop playsinline preload="none" class="lazyv" aria-label="Severin Reznik reaching out as shadows writhe behind him"></video><figcaption><b>Severin Reznik</b>Hollow Hand recruiter, wanted</figcaption></figure>
     </div>
   </div>
 </section>
@@ -359,7 +374,7 @@ const draw=()=>{grid.innerHTML=C.filter(c=>cur==='all'||c.f===cur).map(c=>`<butt
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 const sealed=(t,h,mv)=>`<div class="slot"><div class="th"><span class="stamp">SEALED</span></div><div><b>${t}</b><small>${h}${mv?' · <span class="mv">this file moves</span>':''}</small></div></div>`;
 const show=c=>{
- const act=c.an===2?`<div class="slot"><div class="th"><img src="img/${c.k}-anim.webp" alt="${c.n} in action"></div><div><b>Action</b><small>Recovered footage · <span class="mv">moving file</span></small></div></div>`:sealed('Action',c.a,c.an===1);
+ const act=c.an===2?`<div class="slot"><div class="th"><video src="img/${c.k}-anim.mp4" poster="img/${c.k}-poster.webp" autoplay muted loop playsinline aria-label="${c.n} in action" style="width:100%;height:100%;object-fit:cover"></video></div><div><b>Action</b><small>Recovered footage · <span class="mv">moving file</span></small></div></div>`:sealed('Action',c.a,c.an===1);
  dlg.innerHTML=`<div class="dz"><img src="img/${c.k}.webp" alt="${c.n}"><button class="x" type="button" id="dx" aria-label="Close">×</button></div><div class="db"><div><h2 id="dn">${c.n}</h2><div class="meta">${c.tag} · ${c.sub} · Rank <b>${c.rk}</b></div><p>${c.b}</p><dl class="stats"><dt>Ability</dt><dd>${c.ab}</dd><dt>Hidden potential</dt><dd><span class="stamp" style="display:inline-block">SEALED</span></dd></dl><div class="traits">${c.tr.map(t=>`<span>${t}</span>`).join('')}</div></div><div><h3 style="margin-bottom:12px">Files ${open(c)} of ${total(c)}</h3><div class="slots"><div class="slot"><div class="th"><img src="img/${c.k}.webp" alt=""></div><div><b>Profile</b><small>On record</small></div></div>${sealed(c.m,c.mh,0)}${act}${c.g?sealed('Glam','Off duty, after dark',0):''}</div></div></div>`;
  dlg.showModal();document.getElementById('dx').addEventListener('click',()=>dlg.close());
 };
@@ -371,6 +386,36 @@ const route=()=>{let h=location.hash.slice(1);if(!pages.some(p=>p.dataset.page==
  pages.forEach(p=>p.hidden=p.dataset.page!==h);links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(dlg.open)dlg.close();window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* registry readout: the title decrypts in */
+document.querySelectorAll('.dec').forEach(el=>{if(RM)return;const t=el.dataset.t,G='#%&@$0123456789ABCDEFXZ';let f=0;const iv=setInterval(()=>{f++;el.textContent=[...t].map((ch,i)=>ch===' '?' ':(i<f/2?ch:G[Math.random()*G.length|0])).join('');if(f>=t.length*2+2){clearInterval(iv);el.textContent=t}},45)});
+/* scanner count-up on the chips */
+document.querySelectorAll('[data-n]').forEach(el=>{if(RM)return;const n=+el.dataset.n,s=el.dataset.s||'';const t0=performance.now()+1300;const tick=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1100));el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(tick)};el.textContent='0'+s;requestAnimationFrame(tick)});
+/* panels materialize top-down as they scroll in */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+const mark=()=>{if(RM)return;document.querySelectorAll('.fact,.route,.reel figure,.go a,.net,.end,.ex,.board div,.card').forEach(el=>{if(!el.classList.contains('mat')){el.classList.add('mat');io.observe(el)}})};
+mark();new MutationObserver(mark).observe(document.getElementById('grid'),{childList:true});
+addEventListener('hashchange',()=>setTimeout(()=>document.querySelectorAll('.mat:not(.on)').forEach(el=>{io.unobserve(el);io.observe(el)}),30));
+/* footage only plays while on screen */
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+document.querySelectorAll('.lazyv').forEach(v=>vo.observe(v));
+/* the Breach sky: gold sparks pulled into orbit around your cursor, teal rift cracks flickering open */
+if(!RM){const cv=document.getElementById('fx'),x=cv.getContext('2d');let W,H;const D=Math.min(devicePixelRatio||1,2),M={x:-1e4,y:-1e4};
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)};size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY});document.addEventListener('pointerleave',()=>{M.x=M.y=-1e4});
+const N=Math.round(Math.min(110,W*H/14000)),P=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.2,vy:-.1-Math.random()*.35,r:.6+Math.random()*1.8,a:.25+Math.random()*.6,tw:Math.random()*6.28,c:Math.random()<.78?'226,189,105':'69,211,198'}));
+let cracks=[],next=performance.now()+1500;
+const crack=()=>{const pts=[];let px=Math.random()*W,py=Math.random()*H*.55,ang=Math.random()*6.28;for(let i=0;i<14;i++){pts.push([px,py]);ang+=(Math.random()-.5)*1.1;const l=14+Math.random()*26;px+=Math.cos(ang)*l;py+=Math.sin(ang)*l;if(Math.random()<.18)cracks.push({pts:[[px,py],[px+Math.cos(ang+1)*30,py+Math.sin(ang+1)*30],[px+Math.cos(ang+1.3)*55,py+Math.sin(ang+1.3)*52]],t:0,life:42})}cracks.push({pts,t:0,life:60})};
+const draw=now=>{x.clearRect(0,0,W,H);
+ if(now>next){crack();next=now+2600+Math.random()*4200}
+ cracks=cracks.filter(c=>++c.t<c.life);for(const c of cracks){const k=c.t/c.life,al=(k<.12?k/.12:1-k)*(.55+Math.random()*.45);x.lineJoin='round';x.beginPath();c.pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));
+  x.strokeStyle=`rgba(69,211,198,${al*.25})`;x.lineWidth=6;x.stroke();x.strokeStyle=`rgba(190,255,248,${al*.7})`;x.lineWidth=1.2;x.stroke()}
+ for(const p of P){const dx=M.x-p.x,dy=M.y-p.y,d2=dx*dx+dy*dy;if(d2<32400&&d2>36){const f=.035/Math.sqrt(d2)*Math.min(1,(32400-d2)/9000);p.vx+=dx*f-dy*f*.6;p.vy+=dy*f+dx*f*.6}
+  p.vx*=.985;p.vy=p.vy*.985-.004;p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=H+10;p.x=Math.random()*W;p.vy=-.1-Math.random()*.35}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+  p.tw+=.04;const a=p.a*(.6+.4*Math.sin(p.tw));x.fillStyle=`rgba(${p.c},${a})`;x.shadowColor=`rgba(${p.c},${a})`;x.shadowBlur=8;x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}
+ x.shadowBlur=0;if(!document.hidden)requestAnimationFrame(draw)};
+requestAnimationFrame(draw);document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(draw)})}
+
 const exv=document.getElementById('exv'),snd=document.getElementById('snd');
 snd.addEventListener('click',()=>{exv.muted=!exv.muted;if(!exv.muted)exv.play();snd.setAttribute('aria-pressed',!exv.muted);snd.textContent=exv.muted?'Sound off':'Sound on'});
 addEventListener('hashchange',()=>{if(location.hash.slice(1)!=='home'&&location.hash){exv.muted=true;snd.setAttribute('aria-pressed','false');snd.textContent='Sound off'}});
