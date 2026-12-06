@@ -16,8 +16,15 @@
 :root{color-scheme:dark;--bg:#0d0f17;--bg2:#141724;--line:#262a3b;--ink:#eceaf3;--mute:#a6a8bb;--teal:#45d3c6;--gold:#e2bd69;--red:#ff5a66}
 *{box-sizing:border-box;min-width:0}
 html{}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);background-image:radial-gradient(1100px 700px at 85% -10%,rgba(69,211,198,.16),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(226,189,105,.09),transparent 60%),radial-gradient(800px 700px at 70% 110%,rgba(255,90,102,.10),transparent 60%),linear-gradient(rgba(69,211,198,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(69,211,198,.045) 1px,transparent 1px);background-size:auto,auto,auto,48px 48px,48px 48px;background-attachment:fixed;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:29;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);opacity:.35}
+.glass{background:rgba(20,23,36,.62)!important;backdrop-filter:blur(8px)}
+.hud{position:relative}
+.hud::before,.hud::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--teal);pointer-events:none}
+.hud::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.hud::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-bottom-right-radius:6px}
 h1,h2,h3,.os{font-family:Oswald,Impact,sans-serif;font-weight:600;letter-spacing:.01em;line-height:1.05;margin:0}
 h2{font-size:clamp(32px,4.4vw,48px);text-wrap:balance}
 h3{font-size:22px}
@@ -35,7 +42,7 @@ nav a.l[aria-current=page]{color:#0d0f17;background:var(--teal)}
 .page[hidden]{display:none}
 .page{min-height:calc(100svh - 160px)}
 .go{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.go a{display:block;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s,transform .2s}
+.go a{display:block;text-decoration:none;color:var(--ink);background:rgba(20,23,36,.66);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s,transform .2s}
 .go a:hover{border-color:var(--teal);transform:translateY(-3px)}
 .go b{font:600 22px Oswald,sans-serif;display:block;margin-bottom:6px;color:var(--teal)}
 .go span{color:var(--mute);font-size:15px}
@@ -57,7 +64,7 @@ nav a.l[aria-current=page]{color:#0d0f17;background:var(--teal)}
 .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .lede{font-size:18px;color:#d6d5e1;max-width:62ch}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.fact{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact{background:rgba(20,23,36,.66);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:16px}
 .fact h3{font-size:19px;margin-bottom:6px;color:var(--teal)}
 .fact p{font-size:15px;color:var(--mute);margin:0}
 .ranks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0 8px}
@@ -71,7 +78,7 @@ nav a.l[aria-current=page]{color:#0d0f17;background:var(--teal)}
 .tabs button{font:500 15px Inter,sans-serif;color:var(--mute);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .tabs button[aria-pressed=true]{color:#0d0f17;background:var(--teal);border-color:var(--teal)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:rgba(20,23,36,.66);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
 .card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--teal)}
 .card:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 .card .pic{position:relative;aspect-ratio:16/9;overflow:hidden}
@@ -85,12 +92,12 @@ nav a.l[aria-current=page]{color:#0d0f17;background:var(--teal)}
 .files i{width:12px;height:12px;border-radius:3px;border:1px solid var(--mute)}
 .files i.o{background:var(--teal);border-color:var(--teal)}
 .reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-.reel figure{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.reel figure{margin:0;background:rgba(20,23,36,.66);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .reel img{aspect-ratio:16/9;object-fit:cover;width:100%}
 .reel figcaption{padding:12px 14px;font-size:15px}
 .reel figcaption b{font-family:Oswald,sans-serif;font-weight:500;font-size:19px;display:block}
 .routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-.route{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.route{background:rgba(20,23,36,.66);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:22px}
 .route .g{font-size:30px;color:var(--gold);font-family:Oswald,sans-serif}
 .route h3{margin:6px 0 10px}
 .route p{color:#cfcedb;font-size:15px}
@@ -121,7 +128,30 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
 .slot b{font-family:Oswald,sans-serif;font-weight:500;font-size:17px;display:block}
 .slot small{color:var(--mute);font-size:13px}
 .mv{color:var(--teal)}
+.net{margin-top:28px;background:rgba(20,23,36,.66);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.nh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.nh .os{font-size:22px;color:var(--teal)}.nh small{color:var(--mute)}
+.net ul{list-style:none;margin:0;padding:0}
+.net li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.net li:last-child{border:0}
+.net li b{display:block;font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.03em}
+.ends{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:26px}
+.end{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;background:rgba(20,23,36,.66);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:12px;border-left:4px solid var(--rc)}
+.end .im{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden}
+.end .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.end .im .stamp{position:absolute;left:50%;top:50%;translate:-50% -50%;background:rgba(13,15,23,.7)}
+.end .r{font:700 14px Oswald,sans-serif;color:var(--rc)}
+.end h3{font-size:21px;margin:2px 0 4px}
+.end q{display:block;font-style:italic;color:#d6d5e1;font-size:14px;margin-bottom:8px}
+.end q::before,.end q::after{content:none}
+.end p{font-size:14px;color:var(--mute);margin:0 0 6px}
+.end .t{font-size:12px;color:var(--mute)}
+.aff{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:6px}
+.aff span{background:linear-gradient(0deg,rgba(255,90,102,var(--a,.1)),transparent);border:1px solid var(--line);border-radius:6px;padding:8px 2px;text-align:center;font-size:11px;color:var(--ink)}
+.aff span:nth-child(2){--a:.18}.aff span:nth-child(3){--a:.28}.aff span:nth-child(4){--a:.4}.aff span:nth-child(5){--a:.55}.aff span:nth-child(6){--a:.75}
+.aff i{display:block;font-style:normal;font:600 16px Oswald,sans-serif;color:var(--gold)}
 @media(max-width:860px){.two,.db{grid-template-columns:minmax(0,1fr)}.reel,.routes{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.aff{grid-template-columns:repeat(3,minmax(0,1fr))}.end{grid-template-columns:80px minmax(0,1fr)}}
 @media(max-width:860px){.go{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){nav{gap:6px}nav .brand{margin-right:0;width:100%}nav .nl{width:100%}.hero{min-height:auto;display:block}.hero>img{position:relative;height:56svh;max-height:420px}.hero::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(13,15,23,0) 45%);height:56svh;max-height:420px}.hero .in{margin-top:-40px}.facts{grid-template-columns:minmax(0,1fr)}.ranks span{font-size:17px;padding:10px 0}.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
@@ -130,7 +160,7 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
 <body>
 <nav>
   <a class="brand" href="#home"><img src="img/crest.webp" alt="">Kestrel Registry</a>
-  <div class="nl"><a class="l" href="#home">Home</a><a class="l" href="#world">The world</a><a class="l" href="#cast">The cast</a><a class="l" href="#footage">Footage</a><a class="l" href="#enroll">How to play</a></div>
+  <div class="nl"><a class="l" href="#home">Home</a><a class="l" href="#world">The world</a><a class="l" href="#cast">The cast</a><a class="l" href="#footage">Footage</a><a class="l" href="#enroll">How to play</a><a class="l" href="#endings">Endings</a></div>
 </nav>
 
 <div class="page" data-page="home">
@@ -155,6 +185,17 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
       <a href="#cast"><b>The cast</b><span>18 registry files. Most of each one is still sealed.</span></a>
       <a href="#footage"><b>Recovered footage</b><span>Three files that move. The rest are still out there.</span></a>
       <a href="#enroll"><b>How to play</b><span>Ordinary, Beyond or Returned. Your character, your rules.</span></a>
+      <a href="#endings"><b>Endings</b><span>Eleven ways it can end. Tips for every one.</span></a>
+    </div>
+    <div class="net hud">
+      <div class="nh"><span class="os">KestrelNet</span><small>Anonymous board · trending</small></div>
+      <ul>
+        <li><b>anon · S Class</b>who let the boathouse kids into the Dome. the scanner literally said ERROR for one of them</li>
+        <li><b>anon · 2nd Year</b>prof Mott fell asleep standing up during Breach drills again. still hit the target</li>
+        <li><b>anon · Class Zero</b>whoever keeps eating the leftovers in the annex fridge, Saverio knows. he KNOWS</li>
+        <li><b>anon · unknown</b>the man in the grey suit was on the Varley Bridge again. same time as last week</li>
+        <li><b>anon · A Class</b>saw the council president laughing at something. genuinely scared now</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -202,7 +243,7 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
   </div>
 </section>
 
-<section class="band page" data-page="cast" style="background:var(--bg2);border-block:1px solid var(--line)">
+<section class="band page" data-page="cast" style="border-block:1px solid var(--line)">
   <div class="wrap">
     <h2>The registry</h2>
     <p class="lede" style="margin-top:12px">Open a file for the full dossier. Most of each file is still sealed: you unlock the rest by playing.</p>
@@ -223,7 +264,7 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
   </div>
 </section>
 
-<section class="band page" data-page="enroll" style="background:var(--bg2);border-top:1px solid var(--line)">
+<section class="band page" data-page="enroll" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <h2>Three ways through the gates</h2>
     <p class="lede" style="margin-top:12px">You answer the Registry's intake and build whoever you want: name, background, ability, and how strong you really are. Your answers are canon.</p>
@@ -235,6 +276,18 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
     <div class="two" style="margin-top:32px">
       <div><h3 style="margin-bottom:10px">Slow burn, on purpose</h3><p class="note" style="font-size:16px">Fifteen love interests: the Class Zero crew, the elite rivals and four professors. Affinity climbs from Stranger to Devoted a few points at a time, so every bond is earned. Jealousy is allowed.</p></div>
       <div><h3 style="margin-bottom:10px">Commands</h3><div class="cmds"><code>/status</code><code>/bonds</code><code>/rumor</code><code>/train</code><code>/skip</code><code>/seal</code><code>/unseal</code></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band page" data-page="endings">
+  <div class="wrap">
+    <h2>Eleven ways it ends</h2>
+    <p class="lede" style="margin-top:12px">Endings unlock once you've played enough turns and your stats line up. The story checks every few turns and gives you the rarest one you qualify for, so if you're chasing a specific ending, keep the rarer ones out of reach. Every ending has its own card art. You'll only see it once you earn it.</p>
+    <div class="ends" id="ends"></div>
+    <div class="two" style="margin-top:36px">
+      <div class="fact"><h3>Your stats</h3><p><b style="color:var(--ink)">Power</b> raw strength. <b style="color:var(--ink)">Control</b> precision and restraint. <b style="color:var(--ink)">Combat</b> fighting skill. <b style="color:var(--ink)">Mind</b> wits and nerve. <b style="color:var(--ink)">Campus Fame</b> how much Kestrel talks about you. <b style="color:var(--ink)">Class Standing</b> where Class Zero ranks, 7th to 1st. Check them any time with <code style="color:var(--teal)">/status</code>.</p></div>
+      <div class="fact"><h3>Affinity stages</h3><div class="aff"><span>Stranger<i>0</i></span><span>Acquaintance<i>20</i></span><span>Friendly<i>40</i></span><span>Close<i>60</i></span><span>Smitten<i>80</i></span><span>Devoted<i>100</i></span></div><p style="margin-top:10px">A few points at a time, more for a big moment. Cruelty costs you. Check with <code style="color:var(--teal)">/bonds</code>.</p></div>
     </div>
   </div>
 </section>
@@ -267,6 +320,21 @@ const C=[
  {k:'viktor',n:'Viktor Grimm',f:'shadow',tag:'[Redacted]',sub:'Field Agent',ab:'Unknown',rk:'??',tr:['Polite','Patient','Relentless'],b:'Polite, patient, and very good at finding things. What he’s looking for isn’t on file.',m:'Cold',mh:'The smile drops',a:'He walks out of the smoke',an:0,g:0},
  {k:'severin',n:'Severin Reznik',f:'shadow',tag:'Wanted',sub:'Hollow Hand Recruiter',ab:'Shadow',rk:'A',tr:['Smooth','Patient','Dangerous'],b:'A Hollow Hand recruiter who thinks Class Zero is desperate enough to say yes.',m:'Menacing',mh:'Done being friendly',a:'',an:2,g:0}
 ];
+const E=[
+ ['unbound','Unbound','SSR','Break the seal where everyone can see.','Beyond route only. Push Power to 90 and take your Seal all the way to Unbound in front of the whole academy, against a threat nobody else can stop.','Turn 60+','PD'],
+ ['rewritten','Rewritten','SSR','This time, you know how it ends.','Returned scenario only. Change the future hard (Drift 70+), keep Mind at 70+, and beat whatever killed you last time.','Turn 50+','RT'],
+ ['breach-sealed','Breach Sealed','SSR','Some doors should stay shut forever.','Get Power and Control to 80+, follow the Breaches to their source, and close the great rift for good.','Turn 60+',''],
+ ['top-class','Top Class','SR','Make the worst class the best.','Win Ranking Wars until Class Zero hits 1st of 7, and get Campus Fame to 70+. Then win the final war of the year.','Turn 50+',''],
+ ['hollow-hand','Hollow Hand Falls','SR','Ashford\u2019s shadows have a name.','Train Combat to 70+ and Mind to 60+. Chase the kidnappings, find the moles inside Kestrel, and take down Severin.','Turn 40+',''],
+ ['heart-of-class-zero','Heart of Class Zero','R','Why choose just one?','Get three or more love interests to Devoted at once, let them find out about each other, and keep Fame at 50+. They have to choose to stay.','Turn 40+',''],
+ ['s-class-promotion','S Class Promotion','R','Climb higher than they ever expected.','Power 70+ and Fame 60+ until the academy can\u2019t ignore you, then accept the transfer when it\u2019s offered.','Turn 40+',''],
+ ['hollow-hand-s-heir','Hollow Hand\u2019s Heir','R','Some offers come from the dark.','Combat 50+ with Control under 40. When Severin makes his offer, say yes and mean it.','Turn 40+',''],
+ ['ninth-office','Ninth Office Recruit','R','Say yes to the man in the grey suit.','Mind and Control 60+. When Viktor Grimm finally asks, accept.','Turn 30+',''],
+ ['devoted','Devoted','N','Someone has been waiting to say it.','Raise one love interest to Devoted (100), let them confess, and answer them. Fame 20+.','Turn 30+',''],
+ ['expelled','Expelled','N','Even Class Zero has limits.','Let Class Zero sink to dead last and keep your Fame at 10 or under. Not recommended.','Turn 20+','']
+];
+const RC={SSR:'var(--red)',SR:'var(--gold)',R:'var(--teal)',N:'var(--mute)'};
+document.getElementById('ends').innerHTML=E.map(([k,n,r,h,tip,t,o])=>`<div class="end" style="--rc:${RC[r]}"><div class="im"><img src="img/end/${k}.webp" alt="" loading="lazy"><span class="stamp">SEALED</span></div><div><span class="r">${r}</span><h3>${n}</h3><q>${h}</q><p>${tip}</p><span class="t">${t}${o==='RT'?' \u00b7 Returned only':o==='PD'?' \u00b7 Placement Day only':''}</span></div></div>`).join('');
 const F=[['all','Everyone'],['zero','Class Zero'],['elite','The Elite'],['faculty','Faculty'],['shadow','The Shadows']];
 const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),dlg=document.getElementById('dlg');
 const total=c=>2+(c.g?1:0)+1;
