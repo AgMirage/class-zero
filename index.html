@@ -135,11 +135,12 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
 .hero .sub,.hero .chips{animation:rise .9s cubic-bezier(.2,1,.3,1) both}
 .hero .sub{animation-delay:1.1s}.hero .chips{animation-delay:1.35s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.mat{opacity:0;clip-path:inset(0 0 100% 0);transition:opacity .5s,clip-path .8s cubic-bezier(.2,1,.3,1)}
-.mat.on{opacity:1;clip-path:inset(0 0 0 0)}
+.mat{opacity:0}
+.mat.on{opacity:1;animation:mat .9s cubic-bezier(.2,1,.3,1) both}
+@keyframes mat{0%{opacity:0;clip-path:inset(0 0 100% 0);filter:brightness(2.2) hue-rotate(-20deg)}40%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
 .slot:hover .th .stamp{animation:glitch .35s steps(2) 2}
 @keyframes glitch{0%{transform:rotate(-8deg)}25%{transform:rotate(-8deg) translate(-2px,1px);text-shadow:2px 0 var(--teal)}50%{transform:rotate(-8deg) translate(2px,-1px);text-shadow:-2px 0 var(--red)}100%{transform:rotate(-8deg)}}
-@media(prefers-reduced-motion:reduce){.scan{display:none}.mat{opacity:1;clip-path:none;transition:none}.hero .sub,.hero .chips{animation:none}#fx{display:none}}
+@media(prefers-reduced-motion:reduce){.scan{display:none}.mat{opacity:1;animation:none}.hero .sub,.hero .chips{animation:none}#fx{display:none}}
 
 .ex{margin:0 0 28px;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:grid}
 .snd{grid-area:1/1;justify-self:end;align-self:start;margin:14px;z-index:2;font:600 14px Inter,sans-serif;color:var(--ink);background:rgba(13,15,23,.75);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
