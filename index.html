@@ -205,9 +205,14 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
 <section class="band">
   <div class="wrap">
     <figure class="ex hud">
-      <video id="exv" src="img/exclusive.mp4" poster="img/exclusive.webp" autoplay muted loop playsinline aria-label="Class Zero on the boathouse dock at night, watching a teal rift split the sky over Ashford"></video>
-      <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
+      <video id="exv" class="exv" src="img/exclusive.mp4" poster="img/exclusive.webp" autoplay muted loop playsinline aria-label="Class Zero on the boathouse dock at night, watching a teal rift split the sky over Ashford"></video>
+      <button class="snd" type="button" aria-pressed="false">Sound off</button>
       <figcaption><span class="badge">Registry exclusive</span><h2>The night before Placement Day</h2><p>Annex Zero's dock, looking back at the city. You won't find this one in the story. It's only here, for the people who came looking.</p></figcaption>
+    </figure>
+    <figure class="ex hud mat">
+      <video class="exv" src="img/exclusive2.mp4" poster="img/exclusive2.webp" muted loop playsinline preload="none" aria-label="Class Zero bracing on Varley Bridge as a Sleeper rises out of a Grade 3 Breach and grins at them"></video>
+      <button class="snd" type="button" aria-pressed="false">Sound off</button>
+      <figcaption><span class="badge">Registry exclusive · 15s · with sound</span><h2>Breach on Varley Bridge</h2><p>Recovered from a traffic camera before the Ninth Office wiped it. Something under the Breach looked up. It's still looking.</p></figcaption>
     </figure>
     <div class="go">
       <a href="#world"><b>The world</b><span>Ashford, Kestrel, ranks, Breaches and the Hollow Hand.</span></a>
@@ -417,9 +422,12 @@ const draw=now=>{x.clearRect(0,0,W,H);
  x.shadowBlur=0;if(!document.hidden)requestAnimationFrame(draw)};
 requestAnimationFrame(draw);document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(draw)})}
 
-const exv=document.getElementById('exv'),snd=document.getElementById('snd');
-snd.addEventListener('click',()=>{exv.muted=!exv.muted;if(!exv.muted)exv.play();snd.setAttribute('aria-pressed',!exv.muted);snd.textContent=exv.muted?'Sound off':'Sound on'});
-addEventListener('hashchange',()=>{if(location.hash.slice(1)!=='home'&&location.hash){exv.muted=true;snd.setAttribute('aria-pressed','false');snd.textContent='Sound off'}});
+const exs=[...document.querySelectorAll('.ex')].map(f=>({v:f.querySelector('video'),b:f.querySelector('.snd')}));
+const mute=x=>{x.v.muted=true;x.b.setAttribute('aria-pressed','false');x.b.textContent='Sound off'};
+exs.forEach(x=>x.b.addEventListener('click',()=>{const on=x.v.muted;exs.forEach(mute);if(on){x.v.muted=false;x.v.play();x.b.setAttribute('aria-pressed','true');x.b.textContent='Sound on'}}));
+const exo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause();const x=exs.find(x=>x.v===v);if(x)mute(x)}}),{threshold:.35});
+exs.forEach(x=>exo.observe(x.v));
+addEventListener('hashchange',()=>{if(location.hash.slice(1)!=='home'&&location.hash)exs.forEach(x=>{mute(x);x.v.pause()})});
 }
 </script>
 </body>
