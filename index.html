@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class Zero Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a leaked academy file, cinematic and a little dangerous
+   IDEA the Kestrel Placement Registry: scan cards, dossiers, sealed files you unlock by playing
+   PICTURE Leonore's moving galaxy portal full-bleed behind the title, then the cast as scan cards
+   COLOUR night ink ground, registry teal for the HUD, crown gold for rank, a red seal stamp
+   TYPE Oswald (the cards' lettering) + Inter
+   LAYOUT laptop: full-bleed hero with title bottom-left; phone: same scene cropped to the subject, title under */
+:root{color-scheme:dark;--bg:#0d0f17;--bg2:#141724;--line:#262a3b;--ink:#eceaf3;--mute:#a6a8bb;--teal:#45d3c6;--gold:#e2bd69;--red:#ff5a66}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,.os{font-family:Oswald,Impact,sans-serif;font-weight:600;letter-spacing:.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);text-wrap:balance}
+h3{font-size:22px}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .brand img{width:26px}
+nav a.l{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 2px}
+nav a.l:hover{color:var(--ink)}
+.hero{position:relative;min-height:min(88svh,820px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,15,23,.92) 0%,rgba(13,15,23,.55) 42%,rgba(13,15,23,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(13,15,23,0) 38%)}
+.hero .in{padding:0 max(5vw,16px) clamp(36px,6vw,72px);max-width:1240px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(64px,11vw,148px);font-weight:700;line-height:.9}
+.hero .sub{font-size:clamp(18px,2vw,22px);max-width:34ch;margin:16px 0 22px;color:#dcdbe6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(20,23,36,.75);padding:6px 12px;border-radius:999px;font-size:14px;color:var(--ink)}
+.chip b{color:var(--gold);font-weight:600}
+.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:28px}
+.board div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 10px;text-align:center}
+.board .k{font-family:Oswald,sans-serif;font-size:30px;color:var(--gold)}
+.board .z{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg2))}
+.board .z .k{color:var(--red)}
+.board small{display:block;color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lede{font-size:18px;color:#d6d5e1;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fact{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact h3{font-size:19px;margin-bottom:6px;color:var(--teal)}
+.fact p{font-size:15px;color:var(--mute);margin:0}
+.ranks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0 8px}
+.ranks span{padding:12px 4px;text-align:center;font-family:Oswald,sans-serif;font-size:22px;border-right:1px solid var(--line)}
+.ranks span:last-child{border:0}
+.note{font-size:14px;color:var(--mute)}
+.cal{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.cal li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cal b{font-family:Oswald,sans-serif;font-weight:500;color:var(--gold);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tabs button{font:500 15px Inter,sans-serif;color:var(--mute);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{color:#0d0f17;background:var(--teal);border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--teal)}
+.card:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.card .pic{position:relative;aspect-ratio:16/9;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;object-position:30% 25%}
+.card .tag{position:absolute;left:10px;top:10px;font:600 12px Inter,sans-serif;letter-spacing:.04em;background:rgba(13,15,23,.8);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.card .rk{position:absolute;right:10px;top:10px;font:600 15px Oswald,sans-serif;color:#0d0f17;background:var(--gold);border-radius:6px;padding:1px 9px}
+.card .tx{padding:14px 16px 16px}
+.card h3{font-size:23px}
+.card .ab{color:var(--teal);font-size:15px;margin:4px 0 10px}
+.files{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.files i{width:12px;height:12px;border-radius:3px;border:1px solid var(--mute)}
+.files i.o{background:var(--teal);border-color:var(--teal)}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.reel figure{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.reel img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.reel figcaption{padding:12px 14px;font-size:15px}
+.reel figcaption b{font-family:Oswald,sans-serif;font-weight:500;font-size:19px;display:block}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.route{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.route .g{font-size:30px;color:var(--gold);font-family:Oswald,sans-serif}
+.route h3{margin:6px 0 10px}
+.route p{color:#cfcedb;font-size:15px}
+.route ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cmds code{font:500 14px ui-monospace,Menlo,monospace;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--teal)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+dialog{width:min(1000px,calc(100vw - 24px));max-height:calc(100svh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(5,6,10,.78)}
+.dz{position:relative}
+.dz>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.dz .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(13,15,23,.8);color:var(--ink);font-size:22px;cursor:pointer}
+.db{padding:22px clamp(16px,3vw,30px) 28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.db h2{font-size:clamp(30px,4vw,42px)}
+.db .meta{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.db .meta b{color:var(--gold);font-weight:600}
+.stats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;margin:14px 0}
+.stats dt{color:var(--mute)}
+.stats dd{margin:0}
+.traits{display:flex;flex-wrap:wrap;gap:6px}
+.traits span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.slot .th{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(135deg,#1a1d2b 0 8px,#151826 8px 16px);display:grid;place-items:center}
+.slot .th img{width:100%;height:100%;object-fit:cover}
+.stamp{font:700 12px Oswald,sans-serif;letter-spacing:.08em;color:var(--red);border:2px solid var(--red);border-radius:4px;padding:1px 6px;transform:rotate(-8deg)}
+.slot b{font-family:Oswald,sans-serif;font-weight:500;font-size:17px;display:block}
+.slot small{color:var(--mute);font-size:13px}
+.mv{color:var(--teal)}
+@media(max-width:860px){.two,.db{grid-template-columns:minmax(0,1fr)}.reel,.routes{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){nav a.l{display:none}.hero{min-height:auto;display:block}.hero>img{position:relative;height:56svh;max-height:420px}.hero::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(13,15,23,0) 45%);height:56svh;max-height:420px}.hero .in{margin-top:-40px}.facts{grid-template-columns:minmax(0,1fr)}.ranks span{font-size:17px;padding:10px 0}.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top"><img src="img/crest.webp" alt="">Kestrel Registry</a>
+  <a class="l" href="#world">The world</a>
+  <a class="l" href="#cast">The cast</a>
+  <a class="l" href="#footage">Recovered footage</a>
+  <a class="l" href="#enroll">Enroll</a>
+</nav>
+
+<header class="hero" id="top">
+  <img src="img/leonore-anim.webp" alt="Leonore Asch folding space open behind her">
+  <div class="in">
+    <h1>Class Zero</h1>
+    <p class="sub">Eight students the scanner called useless. One of them is you. Kestrel Academy has never seen Class Zero win.</p>
+    <div class="chips">
+      <span class="chip"><b>18</b> characters</span>
+      <span class="chip"><b>15</b> love interests</span>
+      <span class="chip"><b>3</b> ways to play</span>
+      <span class="chip"><b>70+</b> images to find</span>
+      <span class="chip">18+ on OOC</span>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="world">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>One in twenty people woke up with a power. Kestrel ranks them.</h2>
+        <p class="lede" style="margin-top:18px">Thirty years ago, Awakening began. Now Kestrel Academy, on its island campus across the Varley Bridge from the megacity of Ashford, is where the nation sends its best. On Placement Day every first-year steps onto the Dome's scanner plate, and the result goes up on the giant screen for everyone to see.</p>
+        <p class="lede">Classes S through E get rankings, sponsors and futures. The eight whose abilities read as useless, broken or unreadable go to Class Zero, in a leaking boathouse at the edge of campus called Annex Zero.</p>
+        <div class="board" aria-label="Class standings on Placement Day">
+          <div><span class="k">S</span><small>1st</small></div>
+          <div><span class="k">A</span><small>2nd</small></div>
+          <div><span class="k">B</span><small>3rd</small></div>
+          <div><span class="k">C</span><small>4th</small></div>
+          <div><span class="k">D</span><small>5th</small></div>
+          <div><span class="k">E</span><small>6th</small></div>
+          <div class="z"><span class="k">0</span><small>7th of 7</small></div>
+        </div>
+      </div>
+      <div>
+        <div class="facts">
+          <div class="fact"><h3>Ashford</h3><p>14 million people. Neon riverfront, the old docks, the Spire's money, the night markets of Lantern Street.</p></div>
+          <div class="fact"><h3>Breaches</h3><p>Tears in reality, Grade 1 (a room) to Grade 5 (a district). Things come through. Students help close them.</p></div>
+          <div class="fact"><h3>The Hollow Hand</h3><p>A syndicate that recruits, sells and kidnaps the Awakened. It has people inside Kestrel.</p></div>
+          <div class="fact"><h3>The BAA</h3><p>The Bureau of Ability Affairs ranks every Awakened. Unregistered use is a crime.</p></div>
+          <div class="fact"><h3>KestrelNet</h3><p>The campus app: live class rankings and an anonymous confessions board everyone pretends not to read.</p></div>
+          <div class="fact"><h3>[Redacted]</h3><p>Some things beneath the Breaches are older than the city. Some people are already looking for you.</p></div>
+        </div>
+        <div class="ranks" aria-label="Ability ranks from F to SS">
+          <span>F</span><span>E</span><span>D</span><span>C</span><span>B</span><span style="color:var(--gold)">A</span><span style="color:var(--gold)">S</span><span style="color:var(--red)">SS</span>
+        </div>
+        <p class="note">Most adults rank E to C. A-Ranks are national assets. Only nine SS-Ranks are alive.</p>
+      </div>
+    </div>
+    <ul class="cal">
+      <li><b>April 1</b><span>Placement Day. Scan, rank, sort. Class Zero is announced last.</span></li>
+      <li><b>Monthly</b><span>Ranking Wars on the last Friday: capture the flag, 1v1 ladders, simulated Breaches, survival in the training dome.</span></li>
+      <li><b>May</b><span>Field Practicum with the BAA. A Breach goes wrong, and Class Zero is closest.</span></li>
+      <li><b>June</b><span>Midterm Tournament, then the Summer Festival.</span></li>
+      <li><b>Autumn</b><span>The Inter-Academy Games against rival Saint Aldric's.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="cast" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>The registry</h2>
+    <p class="lede" style="margin-top:12px">Open a file for the full dossier. Most of each file is still sealed: you unlock the rest by playing.</p>
+    <div class="tabs" role="group" aria-label="Filter the cast" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="footage">
+  <div class="wrap">
+    <h2>Recovered footage</h2>
+    <p class="lede" style="margin-top:12px">Some files move. These three leaked. The rest are still out there.</p>
+    <div class="reel">
+      <figure><img src="img/leonore-anim.webp" alt="Leonore Asch opening a galaxy portal" loading="lazy"><figcaption><b>Leonore Asch</b>Student Council President, S-Rank Space</figcaption></figure>
+      <figure><img src="img/florian-anim.webp" alt="Florian Achterberg holding back a shockwave with a golden barrier" loading="lazy"><figcaption><b>Florian Achterberg</b>Ability Theory, S-Rank (retired)</figcaption></figure>
+      <figure><img src="img/severin-anim.webp" alt="Severin Reznik reaching out as shadows writhe behind him" loading="lazy"><figcaption><b>Severin Reznik</b>Hollow Hand recruiter, wanted</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="enroll" style="background:var(--bg2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Three ways through the gates</h2>
+    <p class="lede" style="margin-top:12px">You answer the Registry's intake and build whoever you want: name, background, ability, and how strong you really are. Your answers are canon.</p>
+    <div class="routes">
+      <div class="route"><span class="g">Ordinary</span><h3>Underrated, not useless</h3><p>Rate your talent 1 to 10 and grow it the hard way: training, sparring, Ranking Wars, Breach work. Your classmates' "useless" abilities have true forms waiting too.</p><ul><li>Earned power, turn by turn</li><li>Class Zero rises together</li></ul></div>
+      <div class="route"><span class="g">Beyond</span><h3>Something far more than human</h3><p>A god, an ancient monster, the strongest thing alive, in disguise. You hold the seal and set it yourself: Sealed, 10%, 25%, 50%, Unbound.</p><ul><li>Unleash it whenever you want</li><li>A hidden storyline wakes up for you</li></ul></div>
+      <div class="route"><span class="g">Returned</span><h3>You died. You remember.</h3><p>You lived a whole life before, and now you're back on the Varley Bridge in a young, untrained body. Your mind is a veteran's.</p><ul><li>Change the future and it drifts</li><li>What killed you is coming back early</li></ul></div>
+    </div>
+    <div class="two" style="margin-top:32px">
+      <div><h3 style="margin-bottom:10px">Slow burn, on purpose</h3><p class="note" style="font-size:16px">Fifteen love interests: the Class Zero crew, the elite rivals and four professors. Affinity climbs from Stranger to Devoted a few points at a time, so every bond is earned. Jealousy is allowed.</p></div>
+      <div><h3 style="margin-bottom:10px">Commands</h3><div class="cmds"><code>/status</code><code>/bonds</code><code>/rumor</code><code>/train</code><code>/skip</code><code>/seal</code><code>/unseal</code></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><span class="os" style="font-size:20px;color:var(--ink)">Class Zero</span><span>An original story on OOC. Every character is an adult. All art made for the story.</span></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+
+<script>
+{
+const C=[
+ {k:'ziva',n:'Ziva Brandt',f:'zero',tag:'Class Zero',sub:'1st Year',ab:'Machine Talk',rk:'E',tr:['Mischievous','Nosy','Loyal'],b:'Electronics talk to her, and they never stop gossiping. Hoodie, energy drinks, a hacker gremlin who names people after Wi-Fi networks.',m:'Happy',mh:'Caught grinning at something she hacked',a:'Every screen on the block answers her',an:0,g:1},
+ {k:'solene',n:'Solène Marchal',f:'zero',tag:'Class Zero',sub:'1st Year',ab:'Truthbind',rk:'F',tr:['Blunt','Guarded','Secret Romantic'],b:'Anyone she touches can’t lie for ten seconds, so everyone keeps their distance. Sharp-tongued, lonely, and a hopeless romantic she’d deny under oath.',m:'Soft',mh:'The guard comes down, briefly',a:'Mid-fight, gloves off',an:0,g:1},
+ {k:'lorenz',n:'Lorenz Kessler',f:'zero',tag:'Class Zero',sub:'1st Year',ab:'Three Seconds',rk:'E',tr:['Class Clown','Card Cheat','Fiercely Loyal'],b:'Rewinds three seconds, once a minute. Never takes anything seriously, except his friends.',m:'Laughing',mh:'Got away with it again',a:'The cards are glowing gold',an:0,g:1},
+ {k:'saskia',n:'Saskia Lindqvist',f:'zero',tag:'Class Zero',sub:'1st Year',ab:'Featherweight',rk:'E',tr:['Shy','Gentle','Apologetic'],b:'Makes things weightless. A 1.88 m ex-volleyball player who apologizes to furniture.',m:'Flustered',mh:'Someone said something nice to her',a:'Something very heavy is floating',an:0,g:1},
+ {k:'yeva',n:'Yeva Sokol',f:'zero',tag:'Class Zero',sub:'1st Year',ab:'Echo',rk:'E',tr:['Theatrical','Flirty','Hiding Hurt'],b:'Copies any sound perfectly. A dropped idol trainee who performs everything, her feelings included.',m:'Flirty',mh:'On stage, and she knows you’re watching',a:'Her voice hits like a weapon',an:0,g:1},
+ {k:'saverio',n:'Saverio Lanza',f:'zero',tag:'Class Zero',sub:'1st Year',ab:'Heat Sink',rk:'D',tr:['Grumpy','Caretaker','Always Cold'],b:'Absorbs heat and is always freezing. Cooks for the whole annex and threatens anyone who skips dinner.',m:'Angry',mh:'Someone skipped dinner',a:'Frost where the fire was',an:0,g:1},
+ {k:'odette',n:'Odette Laurent',f:'zero',tag:'Class Zero',sub:'1st Year',ab:'Lucky Break',rk:'F',tr:['Glamorous','Broke','Dramatic'],b:'Tiny nudges of luck. A disowned heiress, glamorous and completely broke, who still pays for everything with dramatic IOUs.',m:'Laughing',mh:'Somehow it worked out',a:'The odds bend her way',an:0,g:1},
+ {k:'vesna',n:'Vesna Kroll',f:'elite',tag:'S Class',sub:'1st Year, Rank #1',ab:'Gravity',rk:'A',tr:['Ice-Cold','Perfectionist','Undefeated'],b:'First-year number one and heiress of Kroll Industries. Has never lost, and can’t stand anyone she can’t rank.',m:'Flustered',mh:'The perfect composure slips',a:'The ground gives way around her',an:1,g:1},
+ {k:'anselm',n:'Anselm Wexford',f:'elite',tag:'S Class',sub:'Student Council VP',ab:'Lightning',rk:'A',tr:['Golden Boy','Arrogant','Showboat'],b:'The golden boy of S Class, and loud about how little Class Zero deserves to be here.',m:'Mocking',mh:'He’s talking about you',a:'The sky answers him',an:0,g:1},
+ {k:'luana',n:'Luana Duarte',f:'elite',tag:'A Class',sub:'1st Year',ab:'Illusion',rk:'B',tr:['Elegant','Bored','Collects Secrets'],b:'Anselm’s contract fiancée, who despises him. Elegant, bored, and quietly collecting secrets for a way out.',m:'Smirk',mh:'She knows something you don’t',a:'A dozen of her, and none are real',an:0,g:1},
+ {k:'leonore',n:'Leonore Asch',f:'elite',tag:'Student Council',sub:'3rd Year, President',ab:'Space',rk:'S',tr:['Unreadable','Amused','Strongest Student'],b:'Student council president and the strongest student alive. Unreadable, and amused by almost everything.',m:'Laughing',mh:'Something actually surprised her',a:'',an:2,g:1},
+ {k:'larissa',n:'Larissa Mott',f:'faculty',tag:'Faculty',sub:'Class Zero Homeroom',ab:'Classified',rk:'??',tr:['Lazy','Sarcastic','Deadly'],b:'Ex-BAA Breach operator, permanently tired, holding a coffee. She volunteered for Class Zero and won’t say why.',m:'Serious',mh:'When she stops joking',a:'The coffee never spills',an:1,g:1},
+ {k:'mathis',n:'Mathis Duval',f:'faculty',tag:'Faculty',sub:'Combat Practicum',ab:'Undisclosed',rk:'A',tr:['Stern','Fair','Dry Humor'],b:'Ex-special forces combat instructor. Stern and fair, with a dry sense of humor. Respects results, nothing else.',m:'Amused',mh:'Rare, and worth earning',a:'One punch, one shockwave',an:0,g:1},
+ {k:'florian',n:'Florian Achterberg',f:'faculty',tag:'Faculty',sub:'Ability Theory',ab:'Retired',rk:'S',tr:['Charming','Unhurried','Gossip'],b:'A retired S-Rank who lectures Ability Theory, never hurries, and runs the faculty lounge rumor mill.',m:'Sly',mh:'He heard something interesting',a:'',an:2,g:1},
+ {k:'marlene',n:'Dr. Marlene Albrecht',f:'faculty',tag:'Faculty',sub:'Physician, Researcher',ab:'Undisclosed',rk:'B',tr:['Clinical','Flirtatious','Curious'],b:'Academy physician and ability researcher. Clinical, flirtatious, and endlessly curious about anything she can’t measure.',m:'Flirty',mh:'Her bedside manner',a:'The lab alarms are going off',an:0,g:1},
+ {k:'adele',n:'Adele Strand',f:'faculty',tag:'Headmistress',sub:'Kestrel Academy',ab:'Undisclosed',rk:'Sealed',tr:['Strategic','Composed','Knows More'],b:'Runs Kestrel like a chessboard, and knows more than she says.',m:'Cold',mh:'A move you didn’t see coming',a:'The board, from above',an:0,g:0},
+ {k:'viktor',n:'Viktor Grimm',f:'shadow',tag:'[Redacted]',sub:'Field Agent',ab:'Unknown',rk:'??',tr:['Polite','Patient','Relentless'],b:'Polite, patient, and very good at finding things. What he’s looking for isn’t on file.',m:'Cold',mh:'The smile drops',a:'He walks out of the smoke',an:0,g:0},
+ {k:'severin',n:'Severin Reznik',f:'shadow',tag:'Wanted',sub:'Hollow Hand Recruiter',ab:'Shadow',rk:'A',tr:['Smooth','Patient','Dangerous'],b:'A Hollow Hand recruiter who thinks Class Zero is desperate enough to say yes.',m:'Menacing',mh:'Done being friendly',a:'',an:2,g:0}
+];
+const F=[['all','Everyone'],['zero','Class Zero'],['elite','The Elite'],['faculty','Faculty'],['shadow','The Shadows']];
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),dlg=document.getElementById('dlg');
+const total=c=>2+(c.g?1:0)+1;
+const open=c=>1+(c.an===2?1:0);
+let cur='all';
+tabs.innerHTML=F.map(([k,l])=>`<button type="button" id="t-${k}" data-f="${k}" aria-pressed="${k===cur}">${l}</button>`).join('');
+const dots=c=>{let s='';for(let i=0;i<total(c);i++)s+=`<i class="${i<open(c)?'o':''}"></i>`;return s+` ${open(c)} of ${total(c)} files open`};
+const draw=()=>{grid.innerHTML=C.filter(c=>cur==='all'||c.f===cur).map(c=>`<button class="card" type="button" data-k="${c.k}" aria-label="Open ${c.n}'s file"><div class="pic"><img src="img/${c.k}.webp" alt="" loading="lazy"><span class="tag">${c.tag}</span><span class="rk">${c.rk}</span></div><div class="tx"><h3>${c.n}</h3><div class="ab">${c.ab} · ${c.sub}</div><div class="files">${dots(c)}</div></div></button>`).join('')};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const sealed=(t,h,mv)=>`<div class="slot"><div class="th"><span class="stamp">SEALED</span></div><div><b>${t}</b><small>${h}${mv?' · <span class="mv">this file moves</span>':''}</small></div></div>`;
+const show=c=>{
+ const act=c.an===2?`<div class="slot"><div class="th"><img src="img/${c.k}-anim.webp" alt="${c.n} in action"></div><div><b>Action</b><small>Recovered footage · <span class="mv">moving file</span></small></div></div>`:sealed('Action',c.a,c.an===1);
+ dlg.innerHTML=`<div class="dz"><img src="img/${c.k}.webp" alt="${c.n}"><button class="x" type="button" id="dx" aria-label="Close">×</button></div><div class="db"><div><h2 id="dn">${c.n}</h2><div class="meta">${c.tag} · ${c.sub} · Rank <b>${c.rk}</b></div><p>${c.b}</p><dl class="stats"><dt>Ability</dt><dd>${c.ab}</dd><dt>Hidden potential</dt><dd><span class="stamp" style="display:inline-block">SEALED</span></dd></dl><div class="traits">${c.tr.map(t=>`<span>${t}</span>`).join('')}</div></div><div><h3 style="margin-bottom:12px">Files ${open(c)} of ${total(c)}</h3><div class="slots"><div class="slot"><div class="th"><img src="img/${c.k}.webp" alt=""></div><div><b>Profile</b><small>On record</small></div></div>${sealed(c.m,c.mh,0)}${act}${c.g?sealed('Glam','Off duty, after dark',0):''}</div></div></div>`;
+ dlg.showModal();document.getElementById('dx').addEventListener('click',()=>dlg.close());
+};
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(C.find(c=>c.k===b.dataset.k))});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+draw();
+}
+</script>
+</body>
+</html>
