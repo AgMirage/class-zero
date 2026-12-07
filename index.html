@@ -72,6 +72,8 @@ nav a.l[aria-current=page]{color:#0d0f17;background:var(--teal)}
 .ranks span:last-child{border:0}
 .note{font-size:14px;color:var(--mute)}
 .mapfig{margin:34px 0 0}.mapfig a{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}.mapfig img{display:block;width:100%;height:auto}.mapfig figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.places figure{margin:0;position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.places img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}.places figure:hover img{transform:scale(1.05)}.places figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(0deg,rgba(8,10,18,.9),rgba(8,10,18,0))}
+@media(max-width:900px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .facts.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
 @media(max-width:900px){.facts.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.facts.three{grid-template-columns:minmax(0,1fr)}}
@@ -202,7 +204,7 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
       <span class="chip"><b data-n="18">18</b> characters</span>
       <span class="chip"><b data-n="15">15</b> love interests</span>
       <span class="chip"><b>3</b> ways to play</span>
-      <span class="chip"><b data-n="237" data-s="">237</b> images to find</span>
+      <span class="chip"><b data-n="200" data-s="+">200+</b> images to find</span>
       <span class="chip">Playable on OOC</span>
     </div>
   </div>
@@ -276,6 +278,21 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
       <a href="img/ashford-map.webp" target="_blank" rel="noopener"><img src="img/ashford-map.webp" alt="Illustrated night map of Ashford: the Varley River, Kestrel Island and Varley Bridge, the Spire, Halden Heights, the Scar, Lowtown, the Lantern Quarter and the Old Docks" loading="lazy" width="2400" height="1350"></a>
       <figcaption>Ashford at night. Tap to open full size.</figcaption>
     </figure>
+    <h3 style="margin-top:30px">Places you'll go</h3>
+    <div class="places">
+      <figure><a href="img/scenes/dome.jpg" target="_blank" rel="noopener"><img src="img/scenes/dome.webp" alt="The Dome" loading="lazy" width="1792" height="1008"></a><figcaption>The Dome</figcaption></figure>
+      <figure><a href="img/scenes/quad.jpg" target="_blank" rel="noopener"><img src="img/scenes/quad.webp" alt="Kestrel quad" loading="lazy" width="1792" height="1008"></a><figcaption>Kestrel quad</figcaption></figure>
+      <figure><a href="img/scenes/lecture.jpg" target="_blank" rel="noopener"><img src="img/scenes/lecture.webp" alt="Lecture hall" loading="lazy" width="1792" height="1008"></a><figcaption>Lecture hall</figcaption></figure>
+      <figure><a href="img/scenes/arena.jpg" target="_blank" rel="noopener"><img src="img/scenes/arena.webp" alt="Training dome" loading="lazy" width="1792" height="1008"></a><figcaption>Training dome</figcaption></figure>
+      <figure><a href="img/scenes/boathouse.jpg" target="_blank" rel="noopener"><img src="img/scenes/boathouse.webp" alt="Annex Zero" loading="lazy" width="1792" height="1008"></a><figcaption>Annex Zero</figcaption></figure>
+      <figure><a href="img/scenes/commonroom.jpg" target="_blank" rel="noopener"><img src="img/scenes/commonroom.webp" alt="Annex Zero, inside" loading="lazy" width="1792" height="1008"></a><figcaption>Annex Zero, inside</figcaption></figure>
+      <figure><a href="img/scenes/council.jpg" target="_blank" rel="noopener"><img src="img/scenes/council.webp" alt="Student Council office" loading="lazy" width="1792" height="1008"></a><figcaption>Student Council office</figcaption></figure>
+      <figure><a href="img/scenes/bridge.jpg" target="_blank" rel="noopener"><img src="img/scenes/bridge.webp" alt="Varley Bridge" loading="lazy" width="1792" height="1008"></a><figcaption>Varley Bridge</figcaption></figure>
+      <figure><a href="img/scenes/rooftop.jpg" target="_blank" rel="noopener"><img src="img/scenes/rooftop.webp" alt="Neon Mile" loading="lazy" width="1792" height="1008"></a><figcaption>Neon Mile</figcaption></figure>
+      <figure><a href="img/scenes/market.jpg" target="_blank" rel="noopener"><img src="img/scenes/market.webp" alt="Lantern Street" loading="lazy" width="1792" height="1008"></a><figcaption>Lantern Street</figcaption></figure>
+      <figure><a href="img/scenes/docks.jpg" target="_blank" rel="noopener"><img src="img/scenes/docks.webp" alt="The Old Docks" loading="lazy" width="1792" height="1008"></a><figcaption>The Old Docks</figcaption></figure>
+      <figure><a href="img/scenes/breach.jpg" target="_blank" rel="noopener"><img src="img/scenes/breach.webp" alt="A Breach" loading="lazy" width="1792" height="1008"></a><figcaption>A Breach</figcaption></figure>
+    </div>
     <h3 style="margin-top:30px">The districts</h3>
     <div class="facts three">
       <div class="fact"><h3>The Spire</h3><p>Glass towers, the BAA tower and every big agency's HQ. Where the money lives.</p></div>
