@@ -71,6 +71,11 @@ nav a.l[aria-current=page]{color:#0d0f17;background:var(--teal)}
 .ranks span{padding:12px 4px;text-align:center;font-family:Oswald,sans-serif;font-size:22px;border-right:1px solid var(--line)}
 .ranks span:last-child{border:0}
 .note{font-size:14px;color:var(--mute)}
+.mapfig{margin:34px 0 0}.mapfig a{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}.mapfig img{display:block;width:100%;height:auto}.mapfig figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.facts.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+@media(max-width:900px){.facts.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.facts.three{grid-template-columns:minmax(0,1fr)}}
+
 .cal{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
 .cal li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .cal b{font-family:Oswald,sans-serif;font-weight:500;color:var(--gold);white-space:nowrap}
@@ -215,7 +220,7 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
       <figcaption><span class="badge">Registry exclusive · 15s · with sound</span><h2>Breach on Varley Bridge</h2><p>Recovered from a traffic camera before the Ninth Office wiped it. Something under the Breach looked up. It's still looking.</p></figcaption>
     </figure>
     <div class="go">
-      <a href="#world"><b>The world</b><span>Ashford, Kestrel, ranks, Breaches and the Hollow Hand.</span></a>
+      <a href="#world"><b>The world</b><span>The city map, the districts, Kestrel, ranks, Breaches and the Hollow Hand.</span></a>
       <a href="#cast"><b>The cast</b><span>18 registry files. Most of each one is still sealed.</span></a>
       <a href="#footage"><b>Recovered footage</b><span>Three files that move. The rest are still out there.</span></a>
       <a href="#enroll"><b>How to play</b><span>Ordinary, Beyond or Returned. Your character, your rules.</span></a>
@@ -266,6 +271,31 @@ dialog::backdrop{background:rgba(5,6,10,.78)}
         </div>
         <p class="note">Most adults rank E to C. A-Ranks are national assets. Only nine SS-Ranks are alive.</p>
       </div>
+    </div>
+    <figure class="mapfig">
+      <a href="img/ashford-map.webp" target="_blank" rel="noopener"><img src="img/ashford-map.webp" alt="Illustrated night map of Ashford: the Varley River, Kestrel Island and Varley Bridge, the Spire, Halden Heights, the Scar, Lowtown, the Lantern Quarter and the Old Docks" loading="lazy" width="2400" height="1350"></a>
+      <figcaption>Ashford at night. Tap to open full size.</figcaption>
+    </figure>
+    <h3 style="margin-top:30px">The districts</h3>
+    <div class="facts three">
+      <div class="fact"><h3>The Spire</h3><p>Glass towers, the BAA tower and every big agency's HQ. Where the money lives.</p></div>
+      <div class="fact"><h3>Neon Mile</h3><p>The riverfront strip: clubs, streamers filming fights, and hero merch on every corner.</p></div>
+      <div class="fact"><h3>Halden Heights</h3><p>Hillside old money, and home to rival academy Saint Aldric's.</p></div>
+      <div class="fact"><h3>Kestrel Island</h3><p>The academy, in the river mouth. The bridge gates close at midnight. Annex Zero sits on the shore by the bridge.</p></div>
+      <div class="fact"><h3>Lantern Quarter</h3><p>Red-lantern alleys and the Lantern Street night market: street food, info brokers, fights nobody licensed.</p></div>
+      <div class="fact"><h3>The Old Docks</h3><p>Cranes, containers and Hollow Hand turf. Varley Bridge lands right next to it.</p></div>
+      <div class="fact"><h3>Lowtown</h3><p>Endless apartment stacks. Where most of Ashford actually lives.</p></div>
+      <div class="fact"><h3 style="color:var(--red)">The Scar</h3><p>The walled crater where the First Breach opened thirty years ago. It still glows. Off-limits.</p></div>
+      <div class="fact"><h3>[Sealed]</h3><p>Every Breach leads somewhere. The few who went in and came back don't talk about it.</p></div>
+    </div>
+    <h3 style="margin-top:30px">Living with an ability</h3>
+    <div class="facts three">
+      <div class="fact"><h3>Licenses</h3><p>Every Awakened carries a BAA license with their rank. Students only get provisional ones: training zones, Field Practicums, self-defense.</p></div>
+      <div class="fact"><h3>Agencies</h3><p>Halberd Response, Meridian, Corvane &amp; Vale. They close Breaches for money and fame, and scout every Ranking War for sponsorships.</p></div>
+      <div class="fact"><h3>Baseline</h3><p>The unawakened majority's movement. Some march. Some throw bricks. All of them call academies weapon factories.</p></div>
+      <div class="fact"><h3>Strays &amp; shards</h3><p>Things that crawl out of Breaches, and the glowing crystals a closed Breach leaves behind. Shards power the city and sell for fortunes.</p></div>
+      <div class="fact"><h3>Breach weather</h3><p>Static in the air, spinning compasses, popping ears, glitching phones. Then the sirens.</p></div>
+      <div class="fact"><h3>Kestrel life</h3><p>Ranked dorm towers (S Tower has a pool), Duel Club, the banned Night Run, and an 11 PM curfew everyone breaks. Last place cleans the Dome.</p></div>
     </div>
     <ul class="cal">
       <li><b>April 1</b><span>Placement Day. Scan, rank, sort. Class Zero is announced last.</span></li>
