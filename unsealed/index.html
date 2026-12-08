@@ -427,7 +427,7 @@ const C=[
  ['mother','Mother','shadow','Hollow Hand','Leader · ??','Hollow',['Faceless','Music Boxes','Patient'],'Nobody has seen her face. She wants Class Zero, and she has wanted it for a long time.',1,1],
 ];
 const G=[['all','Everyone'],['zero','Class Zero'],['elite','Kestrel'],['rival','Rivals & abroad'],['faculty','Faculty'],['shadow','The shadows']];
-const pic=c=>(c[8]?N:O)+c[0]+'.webp'+(c[0]==='mireya'?'?v=3':'');
+const pic=c=>(c[8]?N:O)+c[0]+'.webp'+(c[0]==='mireya'?'?v=4':'');
 const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),dlg=document.getElementById('dlg');
 let cur='all';
 tabs.innerHTML=G.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l} <span style="opacity:.6">${k==='all'?C.length:C.filter(c=>c[2]===k).length}</span></button>`).join('');
