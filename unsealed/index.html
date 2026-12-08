@@ -183,6 +183,13 @@ dialog::backdrop{background:rgba(4,3,6,.8)}
 @media(max-width:860px){.two,.db,.acts,.routes{grid-template-columns:minmax(0,1fr)}.go,.facs,.starts{grid-template-columns:minmax(0,1fr)}.grades{grid-template-columns:repeat(4,minmax(0,1fr))}.grades span:nth-child(4){border-right:0}.grades span:nth-child(-n+4){border-bottom:1px solid var(--line)}}
 @media(max-width:600px){nav{gap:6px}nav .brand{margin-right:0;width:100%}nav .nl{width:100%}nav a.old{display:none}.nations,.places{grid-template-columns:minmax(0,1fr)}.places img{aspect-ratio:16/9}.hero{min-height:auto;display:block}.hero>img{position:relative;height:52svh}.hero::after{height:52svh;background:linear-gradient(0deg,var(--bg),rgba(11,10,16,0) 50%)}}
 @media(prefers-reduced-motion:reduce){.hero>img{animation:none}.crack path{animation:none;stroke-dashoffset:0}.mat{opacity:1;animation:none}#fx{display:none}.card,.go a{transition:none}}
+
+.xcl{position:relative;margin:0;overflow:hidden;padding:0;display:grid}
+.xcl video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.xcl figcaption{padding:18px 22px 22px}
+.xcl h2{margin:8px 0 6px}
+.xbadge{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid currentColor;padding:3px 9px}
+.xsnd{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.35);padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -224,6 +231,15 @@ dialog::backdrop{background:rgba(4,3,6,.8)}
       <li class="panel"><b>A whole year.</b>Placement Day to Zero Hour: three acts, an overseas trip, a turf war and the Concord Games.</li>
       <li class="panel"><b>Adults only.</b>Every character is 19 or older. Romance moves at a real pace, and it doesn't fade to black.</li>
     </ul>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <figure class="xcl panel">
+      <video id="xlv" src="img/larissa-exclusive.mp4" poster="img/larissa-exclusive.webp" autoplay muted loop playsinline aria-label="Larissa Mott on an unmade bed in the morning light, coffee in hand, shifting her legs as she looks at the viewer"></video>
+      <button class="xsnd" type="button" aria-pressed="false">Sound off</button>
+      <figcaption><span class="xbadge">Registry exclusive · 18+</span><h2>Larissa, the morning after</h2><p>Off duty, in somebody's shirt, and in no hurry. This one isn't in the story. It's only here, for the people who came looking.</p></figcaption>
+    </figure>
   </div>
 </section>
 <section class="band" style="padding-top:0">
@@ -466,5 +482,6 @@ const tick=now=>{x.clearRect(0,0,W,H);
 requestAnimationFrame(tick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(tick)})}
 }
 </script>
+<script>(()=>{const v=document.getElementById('xlv'),b=document.querySelector('.xsnd');if(!v||!b)return;b.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted)v.play();b.setAttribute('aria-pressed',String(!v.muted));b.textContent=v.muted?'Sound off':'Sound on'})})();</script>
 </body>
 </html>
