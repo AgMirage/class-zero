@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Class Zero Unsealed · Kestrel Registry">
+<meta property="og:description" content="Five nations, one academy, 33 love interests and a seal only you can break. The world, cast and endings of the 18+ OOC story Class Zero Unsealed.">
+<meta property="og:image" content="https://agmirage.github.io/class-zero/unsealed/img/world-map.webp">
+<meta property="og:url" content="https://agmirage.github.io/class-zero/unsealed/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8344a">
+<title>Class Zero Unsealed · Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same leaked Registry, but the seal on the file has cracked. Darker, warmer, older money and older secrets.
+   IDEA: a broken wax seal. Crimson light leaks through hairline fractures; the cast files are dossiers, half still sealed.
+   COLOUR: ink black, seal crimson, crown gold. Teal from the first Registry survives only as the "open file" marker.
+   TYPE: Cinzel (the cover's title) for display, Oswald for labels, Inter for reading. */
+:root{color-scheme:dark;--bg:#0b0a10;--bg2:#15121b;--line:#2b2531;--ink:#efe9ee;--mute:#ada3b0;--red:#e8344a;--gold:#e2bd69;--teal:#45d3c6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:radial-gradient(1000px 700px at 90% -10%,rgba(232,52,74,.17),transparent 60%),radial-gradient(900px 700px at -10% 50%,rgba(226,189,105,.08),transparent 60%),radial-gradient(900px 700px at 60% 115%,rgba(232,52,74,.12),transparent 60%);background-attachment:fixed;color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+h1,h2,.cz{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.02em;line-height:1.05;margin:0}
+h3,.os{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);text-wrap:balance}
+h3{font-size:22px}
+p{margin:0 0 12px}
+a{color:var(--gold)}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{font:600 13px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:block}
+.lede{font-size:18px;color:#ddd5dc;max-width:64ch}
+.mute{color:var(--mute)}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;font:700 19px Cinzel,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff6b7c,#a0121f 70%);box-shadow:0 0 14px rgba(232,52,74,.7);position:relative;overflow:hidden}
+nav .brand i::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 46%,#0b0a10 47% 51%,transparent 52%)}
+nav .nl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a.l{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+nav a.l:hover{color:var(--ink)}
+nav a.l[aria-current=page]{color:#0b0a10;background:var(--red)}
+nav a.old{font-size:13px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+nav a.old:hover{border-color:var(--teal);color:var(--teal)}
+.page[hidden]{display:none}
+.page{min-height:calc(100svh - 160px);position:relative;z-index:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.panel{background:rgba(21,18,27,.7);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px}
+
+/* hero */
+.hero{position:relative;min-height:min(90svh,860px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2;animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,1%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,10,16,.94),rgba(11,10,16,.55) 45%,rgba(11,10,16,.1) 75%),linear-gradient(0deg,var(--bg),rgba(11,10,16,0) 40%)}
+.hero .in{padding:0 max(5vw,16px) clamp(36px,6vw,72px);max-width:1240px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(54px,9.5vw,132px);line-height:.92}
+.hero h1 span{display:block;color:var(--red);font-size:.62em;letter-spacing:.12em;text-shadow:0 0 28px rgba(232,52,74,.6)}
+.hero .sub{font-size:clamp(18px,2vw,22px);max-width:36ch;margin:18px 0 22px;color:#e2dae0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(21,18,27,.8);padding:6px 12px;border-radius:999px;font-size:14px}
+.chip b{color:var(--gold);font-weight:600}
+.chip.r{border-color:var(--red);color:#ffd5da}
+.crack{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.crack path{fill:none;stroke:#ff4d62;stroke-width:1.4;filter:drop-shadow(0 0 6px #e8344a);stroke-dasharray:2400;stroke-dashoffset:2400;animation:split 2.6s cubic-bezier(.6,0,.2,1) .4s forwards}
+@keyframes split{to{stroke-dashoffset:0}}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.go a{display:block;text-decoration:none;color:var(--ink);padding:20px;transition:border-color .2s,transform .2s}
+.go a:hover{border-color:var(--red);transform:translateY(-3px)}
+.go b{font:600 22px Oswald,sans-serif;display:block;margin-bottom:6px;color:var(--gold)}
+.go span{color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.quote{font:500 clamp(22px,2.6vw,30px)/1.3 Cinzel,serif;border-left:3px solid var(--red);padding-left:20px;margin:0 0 18px}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{padding:12px 16px}
+.list b{color:var(--gold);font-family:Oswald,sans-serif;font-weight:500;font-size:18px;margin-right:6px}
+
+/* world */
+.map{margin:28px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.map img{width:100%}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.nations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.nation{padding:18px;border-top:3px solid var(--nc)}
+.nation h3{color:var(--nc);font-size:24px}
+.nation small{display:block;color:var(--mute);font-size:13px;margin:2px 0 10px;letter-spacing:.02em}
+.nation p{font-size:15px;color:#d6cfd5;margin:0}
+.places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.places figure{margin:0;position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.places img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s}
+.places figure:hover img{transform:scale(1.06)}
+.places figcaption{position:absolute;inset:auto 0 0 0;margin:0;padding:40px 12px 10px;background:linear-gradient(0deg,rgba(11,10,16,.95),transparent);color:var(--ink);font-size:13px}
+.places figcaption b{display:block;font:600 17px Oswald,sans-serif;color:var(--gold)}
+.facs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.fac{padding:16px}
+.fac h3{font-size:19px;color:var(--red);margin-bottom:6px}
+.fac p{font-size:15px;color:var(--mute);margin:0}
+
+/* cast */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tabs button{font:500 15px Inter,sans-serif;color:var(--mute);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{color:#0b0a10;background:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:rgba(21,18,27,.7);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--red)}
+.card:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.card .pic{position:relative;aspect-ratio:16/9;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;object-position:35% 25%}
+.card .tag{position:absolute;left:10px;top:10px;font:600 12px Inter,sans-serif;background:rgba(11,10,16,.82);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.card .new{position:absolute;right:10px;top:10px;font:600 12px Oswald,sans-serif;letter-spacing:.08em;color:#0b0a10;background:var(--gold);border-radius:6px;padding:2px 8px}
+.card .hm{position:absolute;right:10px;bottom:10px;font:600 12px Oswald,sans-serif;letter-spacing:.06em;color:#fff;background:var(--red);border-radius:6px;padding:2px 8px}
+.card .tx{padding:14px 16px 16px}
+.card h3{font-size:22px}
+.card .ab{color:var(--gold);font-size:15px;margin:3px 0 8px}
+.card .ln{font-size:14px;color:var(--mute);margin:0}
+dialog{width:min(980px,calc(100vw - 24px));max-height:calc(100svh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(4,3,6,.8)}
+.dz{position:relative}
+.dz>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.dz .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,16,.8);color:var(--ink);font-size:22px;cursor:pointer}
+.db{padding:22px clamp(16px,3vw,30px) 28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.db h2{font-size:clamp(28px,3.6vw,40px)}
+.db .meta{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.db .meta b{color:var(--gold);font-weight:600}
+.traits{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.traits span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.slot .th{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(135deg,#1d1822 0 8px,#17131c 8px 16px);display:grid;place-items:center}
+.slot .th img{width:100%;height:100%;object-fit:cover}
+.stamp{font:700 12px Oswald,sans-serif;letter-spacing:.08em;color:var(--red);border:2px solid var(--red);border-radius:4px;padding:1px 6px;transform:rotate(-8deg)}
+.slot b{font:500 17px Oswald,sans-serif;display:block}
+.slot small{color:var(--mute);font-size:13px}
+.open{color:var(--teal)}
+
+/* the year */
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.act{overflow:hidden}
+.act img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.act .in{padding:18px 20px 20px}
+.act .n{font:600 14px Oswald,sans-serif;letter-spacing:.14em;color:var(--red)}
+.act h3{font:700 26px Cinzel,serif;margin:4px 0 2px}
+.act .m{color:var(--gold);font-size:14px;margin-bottom:10px}
+.act ul{margin:0;padding-left:18px;color:#d6cfd5;font-size:15px}
+.act li{margin-bottom:4px}
+
+/* how to play */
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.route{padding:22px}
+.route .g{font:600 30px Oswald,sans-serif;color:var(--gold)}
+.route h3{margin:6px 0 10px}
+.route p{color:#d6cfd5;font-size:15px}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.start{padding:16px}
+.start b{font:600 18px Oswald,sans-serif;display:block;color:var(--ink)}
+.start small{color:var(--red);font-size:13px;font-weight:600}
+.start p{font-size:15px;color:var(--mute);margin:6px 0 0}
+.grades{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0 8px}
+.grades span{padding:10px 4px;text-align:center;font:600 20px Oswald,sans-serif;border-right:1px solid var(--line)}
+.grades span:last-child{border:0}
+.grades small{display:block;font:400 11px Inter,sans-serif;color:var(--mute)}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cmds code{font:500 14px ui-monospace,Menlo,monospace;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--gold)}
+.cmds span{font-size:14px;color:var(--mute);margin-right:10px}
+
+/* endings */
+.ends{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:26px}
+.end{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;padding:12px;border-left:4px solid var(--rc)}
+.end .im{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden}
+.end .im img{width:100%;height:100%;object-fit:cover;filter:blur(7px) brightness(.7);transform:scale(1.2)}
+.end .im .stamp{position:absolute;left:50%;top:50%;translate:-50% -50%;background:rgba(11,10,16,.7)}
+.end .r{font:700 14px Oswald,sans-serif;color:var(--rc)}
+.end h3{font-size:21px;margin:2px 0 4px}
+.end q{display:block;font-style:italic;color:#ddd5dc;font-size:14px;margin-bottom:6px}
+.end q::before,.end q::after{content:none}
+.end .t{font-size:12px;color:var(--mute)}
+
+.mat{opacity:0}.mat.on{opacity:1;animation:mat .9s cubic-bezier(.2,1,.3,1) both}
+@keyframes mat{0%{opacity:0;transform:translateY(14px);filter:brightness(1.8) saturate(1.6)}100%{opacity:1;transform:none;filter:none}}
+@media(max-width:1000px){.nations{grid-template-columns:repeat(2,minmax(0,1fr))}.places{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.two,.db,.acts,.routes{grid-template-columns:minmax(0,1fr)}.go,.facs,.starts{grid-template-columns:minmax(0,1fr)}.grades{grid-template-columns:repeat(4,minmax(0,1fr))}.grades span:nth-child(4){border-right:0}.grades span:nth-child(-n+4){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){nav{gap:6px}nav .brand{margin-right:0;width:100%}nav .nl{width:100%}nav a.old{display:none}.nations,.places{grid-template-columns:minmax(0,1fr)}.places img{aspect-ratio:16/9}.hero{min-height:auto;display:block}.hero>img{position:relative;height:52svh}.hero::after{height:52svh;background:linear-gradient(0deg,var(--bg),rgba(11,10,16,0) 50%)}}
+@media(prefers-reduced-motion:reduce){.hero>img{animation:none}.crack path{animation:none;stroke-dashoffset:0}.mat{opacity:1;animation:none}#fx{display:none}.card,.go a{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<nav>
+  <a class="brand" href="#home"><i aria-hidden="true"></i>Class Zero Unsealed</a>
+  <div class="nl"><a class="l" href="#home">Home</a><a class="l" href="#world">The world</a><a class="l" href="#cast">The cast</a><a class="l" href="#year">The year</a><a class="l" href="#play">How to play</a><a class="l" href="#endings">Endings</a></div>
+  <a class="old" href="../">Original Registry</a>
+</nav>
+
+<div class="page" data-page="home">
+<header class="hero">
+  <img src="img/scene-scar.webp" alt="The Scar, the walled crater of the First Breach, glowing at night">
+  <svg class="crack" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M640 0 L612 70 L648 118 L598 196 L630 250 L571 330 L606 388 L548 470 L575 530 L540 600 M612 70 L560 88 M598 196 L660 214 L700 205 M571 330 L520 340 M548 470 L610 490"/></svg>
+  <div class="in">
+    <h1>Class Zero<span>Unsealed</span></h1>
+    <p class="sub">Five nations. One academy. The scanner ranked you dead last. It was wrong, or you let it be.</p>
+    <div class="chips">
+      <span class="chip"><b>33</b> love interests</span>
+      <span class="chip"><b>♀21 ♂12</b></span>
+      <span class="chip"><b>5</b> nations</span>
+      <span class="chip"><b>3</b> routes</span>
+      <span class="chip"><b>6</b> places to start</span>
+      <span class="chip r">18+</span>
+    </div>
+  </div>
+</header>
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <span class="kick">The file</span>
+      <p class="quote">Every year, Kestrel sorts its useless into a class of their own. Every year, someone collects them.</p>
+      <p class="lede">Kestrel Academy takes 1,200 Awakened first-years from Calder, Valtera, Aurelle, Ostmere and Dravna and ranks every one of them on a public leaderboard. The bottom of the list goes to Annex Zero, a converted boathouse on the wrong side of the island.</p>
+      <p class="lede">The scanner says Class Zero's abilities are worthless. The scanner has been told to say that for twenty years.</p>
+    </div>
+    <ul class="list">
+      <li class="panel"><b>Build anyone.</b>Name, origin, ability, secret. An ordinary kid with talent 4, a sealed god, or someone who has already died once.</li>
+      <li class="panel"><b>Never nerfed.</b>On the Beyond route the seal is yours. Unseal whenever you like. The story never takes your power away.</li>
+      <li class="panel"><b>A whole year.</b>Placement Day to Zero Hour: three acts, an overseas trip, a turf war and the Concord Games.</li>
+      <li class="panel"><b>Adults only.</b>Every character is 19 or older. Romance moves at a real pace, and it doesn't fade to black.</li>
+    </ul>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap go">
+    <a class="panel" href="#world"><b>The world</b><span>Five nations, one crater, and everyone who wants what's inside it.</span></a>
+    <a class="panel" href="#cast"><b>The cast</b><span>33 files. Most of them are still sealed.</span></a>
+    <a class="panel" href="#play"><b>How to play</b><span>Three routes, six starting points and eight commands.</span></a>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="world" hidden>
+<section class="band">
+  <div class="wrap">
+    <span class="kick">The world</span>
+    <h2>Five nations, one wound</h2>
+    <p class="lede" style="margin-top:14px">Twenty years ago the First Breach tore open west of Ashford and Awakened one person in twenty. Every nation answered it differently. Every four years they send their best students to Ashford to compete on live TV and pretend they get along.</p>
+    <figure class="map"><img src="img/world-map.webp" alt="Map of the five nations: Calder, Valtera, Aurelle, Ostmere and Dravna" loading="lazy"></figure>
+    <div class="nations">
+      <div class="nation panel" style="--nc:var(--gold)"><h3>Calder</h3><small>Home · the republic of licenses</small><p>The BAA ranks every Awakened, agencies sell them as heroes, and Lowtown is furious. It sits on top of the Scar.</p></div>
+      <div class="nation panel" style="--nc:#8fb6d9"><h3>Valtera</h3><small>The north · the draft</small><p>Mountain cities and military trains. Every Awakened is drafted at 18 for ten years, and your rank is printed on your ID.</p></div>
+      <div class="nation panel" style="--nc:#f0a3c4"><h3>Aurelle</h3><small>The islands · the contracts</small><p>White towers, yachts and casinos. Corporations own Awakened contracts, scout kids at twelve, and quietly erase the ones who fail.</p></div>
+      <div class="nation panel" style="--nc:#9aa0a8"><h3>Ostmere</h3><small>The grey · the ban</small><p>Abilities are illegal. The Awakened wear suppressor bands. It funds Calder's anti-Awakened movement from abroad.</p></div>
+      <div class="nation panel" style="--nc:var(--red)"><h3>Dravna</h3><small>The east · the Gate</small><p>Twelve years ago its government opened a Breach on purpose and lost the capital. The Vesper Gate is still open.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <span class="kick">New places</span>
+    <h2>Beyond the island</h2>
+    <div class="places">
+      <figure><img src="img/scene-nightleague.webp" alt="" loading="lazy"><figcaption><b>The Night League</b>Unlicensed fights under the Lantern Quarter. Masks on.</figcaption></figure>
+      <figure><img src="img/scene-lowtown.webp" alt="" loading="lazy"><figcaption><b>Lowtown</b>Apartment stacks, Baseline rallies, a turf war waiting to happen.</figcaption></figure>
+      <figure><img src="img/scene-aurelle.webp" alt="" loading="lazy"><figcaption><b>Aurelle</b>The summer trip. Yachts, casinos and contracts.</figcaption></figure>
+      <figure><img src="img/scene-concord.webp" alt="" loading="lazy"><figcaption><b>The Concord Games</b>Five nations, live TV, spies in every stand.</figcaption></figure>
+      <figure><img src="img/scene-scar.webp" alt="" loading="lazy"><figcaption><b>The Scar</b>The First Breach's crater. Something under it is waking up.</figcaption></figure>
+    </div>
+    <p class="mute" style="margin-top:14px;font-size:15px">Plus the whole of Ashford from the first story: the Dome, Annex Zero, the Varley Bridge, Neon Mile and the Old Docks. <a href="../#world">See the city map</a>.</p>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <span class="kick">Who wants what</span>
+    <h2>The players</h2>
+    <div class="facs">
+      <div class="fac panel"><h3>The Ninth Office</h3><p>A BAA division that officially doesn't exist. Plain IX badges. They have a file called the Zero-Point Anomaly, and it's about you.</p></div>
+      <div class="fac panel"><h3>The Hollow Hand</h3><p>An international syndicate that buys, sells and steals the Awakened. Symbol: an empty glove. Nobody has met its leader, Mother.</p></div>
+      <div class="fac panel"><h3>Baseline</h3><p>Calder's unawakened 95 percent, from food banks to bombings. Their leader wants votes. His radicals want blood.</p></div>
+      <div class="fac panel"><h3>The agencies</h3><p>Halberd Response, Meridian, Corvane &amp; Vale. Sponsorships, billboards and staged rescues. A sponsor pays you, then owns your face.</p></div>
+      <div class="fac panel"><h3>Saint Aldric's</h3><p>Calder's other elite academy. Older, richer, stricter, and very annoyed to share a Concord team with Kestrel.</p></div>
+      <div class="fac panel"><h3>The Sleepers</h3><p>Vast things beneath the Breaches. Only their eyes have ever been seen. They know what you really are.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="cast" hidden>
+<section class="band">
+  <div class="wrap">
+    <span class="kick">The cast</span>
+    <h2>33 files, most of them sealed</h2>
+    <p class="lede" style="margin-top:14px">Every file opens on its regular look. The rest (action shots, glam shots, the ones you'll want to screenshot) unlock in the story when you get close to them. <b style="color:var(--gold)">New</b> marks someone who wasn't in the first story; <b style="color:var(--red)">Hard mode</b> means slower Affinity and real tests.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="year" hidden>
+<section class="band">
+  <div class="wrap">
+    <span class="kick">The year</span>
+    <h2>April to December, in three acts</h2>
+    <p class="lede" style="margin-top:14px">The calendar keeps moving whether you're ready or not. Change it if you can.</p>
+    <div class="acts">
+      <article class="act panel"><img src="../img/scenes/dome.webp" alt="" loading="lazy"><div class="in"><span class="n">ACT I</span><h3>Dead Last</h3><div class="m">April to June</div><ul><li>Placement Day and the scan in the Dome</li><li>Class Zero's first Ranking War, and the first loss</li><li>The Field Practicum in Lowtown goes very wrong</li><li>A mole inside Kestrel</li><li>The Midterm exhibition against Saint Aldric's</li></ul></div></article>
+      <article class="act panel"><img src="img/scene-aurelle.webp" alt="" loading="lazy"><div class="in"><span class="n">ACT II</span><h3>Burning Summer</h3><div class="m">July to September</div><ul><li>Agency internships and sponsors circling</li><li>Masks on at the Night League</li><li>A defector from Ostmere joins Class Zero</li><li>The summer trip to Aurelle</li><li>Lanterns on the river, then a turf war in Lowtown</li></ul></div></article>
+      <article class="act panel"><img src="img/scene-concord.webp" alt="" loading="lazy"><div class="in"><span class="n">ACT III</span><h3>The Games</h3><div class="m">October to December</div><ul><li>Five nations arrive for the Concord Games</li><li>Spies in every stand, and the last mole unmasked</li><li>The Scar starts pulsing in time with the Vesper Gate</li><li>The final is interrupted</li><li>Zero Hour</li></ul></div></article>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="play" hidden>
+<section class="band">
+  <div class="wrap">
+    <span class="kick">How to play</span>
+    <h2>Pick a route</h2>
+    <div class="routes">
+      <div class="route panel"><div class="g">📈</div><h3>Ordinary</h3><p>Rate your talent from 1 to 10 and earn every grade through training, sparring, classes and Breaches. Your ability hides a stronger form, and finding it is the point.</p></div>
+      <div class="route panel"><div class="g">🜂</div><h3>Beyond</h3><p>A god in disguise, an ancient monster, the strongest thing alive. You hold the seal: Sealed, 10%, 25%, 50% or Unbound, whenever you want, with no cost. Every faction wants to know what you are.</p></div>
+      <div class="route panel"><div class="g">⟲</div><h3>Returned</h3><p>You lived and died before, here, in another age or in another world. You keep every memory. If you came back from this world's future, every change you make pushes it further off course.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <span class="kick">Free Start</span>
+    <h2>Six ways in</h2>
+    <div class="starts">
+      <div class="start panel"><small>April</small><b>Placement Day</b><p>The normal start. The scan, the sort, the walk to Annex Zero.</p></div>
+      <div class="start panel"><small>June</small><b>The Night League</b><p>Scouted out of an underground ring in a mask. It was a Class Zero seat or a BAA arrest.</p></div>
+      <div class="start panel"><small>July</small><b>Saint Aldric's transfer</b><p>You walked out of the rival academy. Everyone wants to know why.</p></div>
+      <div class="start panel"><small>September</small><b>Foreign arrival</b><p>From Valtera, Aurelle, Ostmere or Dravna, right before the Games.</p></div>
+      <div class="start panel"><small>Any time</small><b>Faculty</b><p>Class Zero's new second homeroom teacher. You share an office with Mott.</p></div>
+      <div class="start panel"><small>Your call</small><b>Custom</b><p>Any point in the year, any role. Tell the Registry and it'll make it work.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <span class="kick">Grades</span>
+      <h2>From F to SS</h2>
+      <p class="lede" style="margin-top:12px">Power, Control, Combat and Mind each run from 0 to 100. The letter comes from the number. Class Standing tracks Class Zero against the other six classes, and the Ranklist is how famous you are across five nations.</p>
+      <div class="grades"><span>F<small>0–14</small></span><span>E<small>15–29</small></span><span>D<small>30–44</small></span><span>C<small>45–59</small></span><span>B<small>60–74</small></span><span>A<small>75–89</small></span><span>S<small>90–97</small></span><span style="color:var(--red)">SS<small>98+</small></span></div>
+    </div>
+    <div>
+      <span class="kick">Commands</span>
+      <h2>Eight shortcuts</h2>
+      <div class="cmds"><code>/status</code><code>/bonds</code><code>/rumor</code><code>/news</code><code>/train</code><code>/skip</code><code>/unseal</code><code>/seal</code></div>
+      <p class="mute" style="margin-top:14px;font-size:15px">Affinity climbs up to 8 a turn, or 15 for a big moment. At 60, a love interest's personal story opens up. Make your OOC avatar's name match your character and everyone will use it.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="endings" hidden>
+<section class="band">
+  <div class="wrap">
+    <span class="kick">Endings</span>
+    <h2>Eleven ways it can end</h2>
+    <p class="lede" style="margin-top:14px">Rarest first. The art stays sealed until you earn it.</p>
+    <div class="ends" id="ends"></div>
+  </div>
+</section>
+</div>
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>Class Zero Unsealed · an 18+ story on OOC by NightQuill</span><a href="../">Back to the original Registry</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+
+<script>
+{
+const O='../img/',N='img/';
+// k,name,group,tag,sub,ability,traits,line,new,hardmode,img
+const C=[
+ ['ziva','Ziva Brandt','zero','Class Zero','1st Year · 19','Machine Talk',['Mischievous','Nosy','Loyal'],'Hoodie hacker who knows your coffee order before you do. Her name is in a sealed folder she wasn’t meant to find.'],
+ ['solene','Solène Marchal','zero','Class Zero','1st Year · 19','Truthbind',['Blunt','Guarded','Secret Romantic'],'Nobody can lie near her, so nobody gets close. She takes her gloves off for people she likes.'],
+ ['lorenz','Lorenz Kessler','zero','Class Zero','1st Year · 19','Three Seconds',['Class Clown','Card Cheat','Loyal'],'Rewinds three seconds. Secretly fights at the Night League to pay his sister’s hospital bills.'],
+ ['saskia','Saskia Lindqvist','zero','Class Zero','1st Year · 19','Featherweight',['Shy','Gentle','1.88 m'],'Makes things weightless, and things float when she’s flustered. Apologizes to furniture.'],
+ ['yeva','Yeva Sokol','zero','Class Zero','1st Year · 19','Echo',['Theatrical','Flirty','Hiding Hurt'],'An ex-idol from Aurelle who performs every feeling. Her old agency wants her back.'],
+ ['saverio','Saverio Lanza','zero','Class Zero','1st Year · 20','Heat Sink',['Grumpy','Caretaker','Always Cold'],'Cooks for the whole annex and denies he made your favorite. His family’s restaurant pays the Hollow Hand.'],
+ ['odette','Odette Laurent','zero','Class Zero','1st Year · 19','Lucky Break',['Glamorous','Broke','Dramatic'],'A disowned heiress who bets on you with money she doesn’t have. Her family’s casinos have a secret.'],
+ ['elske','Elske Varn','zero','Class Zero','Joins in Act II · 19','Undertow',['Watchful','Dry','Defector'],'A defector from Ostmere whose ability cancels everyone else’s. Ostmere’s observers have come to take her home.',1],
+ ['vesna','Vesna Kroll','elite','S Class','1st Year, Rank #1 · 19','Gravity',['Ice-Cold','Perfectionist','Undefeated'],'Has never lost. Is about to find out her family sells weapons to Valtera.'],
+ ['anselm','Anselm Wexford','elite','S Class','2nd Year, Council VP · 20','Lightning',['Golden Boy','Arrogant','Showboat'],'The face of Kestrel and Class Zero’s loudest critic. His family is broke and his engagement was bought.'],
+ ['luana','Luana Duarte','elite','A Class','2nd Year · 20','Illusion',['Elegant','Bored','Collects Secrets'],'Anselm’s contract fiancée, trading secrets for a way out. She’ll learn the second mole’s name first.'],
+ ['leonore','Leonore Asch','elite','Student Council','3rd Year, President · 21','Space',['Unreadable','Amused','Strongest Student'],'The strongest student alive. Teleports mid-sentence, and always seems to end up wherever you are.'],
+ ['mireya','Mireya Castell','elite','Student Council','2nd Year, Discipline Chair · 20','Blood',['Imperious','Thrill-Seeker','Keeps Her Word'],'Writes you up more often the more she likes you. Her brother works for the Hollow Hand.'],
+ ['siena','Siena Kade','elite','Student Council','3rd Year, Secretary · 21','Weave',['Ruthless Planner','Three Phones','Secret Bettor'],'Runs the council’s mole hunt, and bets on the Night League where nobody can see.',1],
+ ['emeric','Emeric Faure','elite','B Class','2nd Year · 20','Anchor',['Quiet','Haunted','Steady'],'Last year’s Class Zero, and the only one who climbed out. The other seven “transferred” and vanished.',1],
+ ['dahlia','Dahlia Vos','elite','C Class','2nd Year · 20','Phase',['Reckless','Loyal','Night Runner'],'Runs banned rooftop races. Saw a Hollow Hand handoff with an agency logo on the van.',1],
+ ['renzo','Renzo Amari','elite','Duel Club','3rd Year, Captain · 21','Velocity',['Cocky','Sponsored','Competitive'],'The only duelist Leonore takes seriously. Someone wants him to lose his Concord match.',1],
+ ['tamsin','Tamsin Hale','rival','Saint Aldric’s','#1 · 19','Mirror',['Fencer','Vicious Wit','Formal Challenges'],'Vesna’s lifelong rival. Sends her challenges in writing, on very expensive paper.',1],
+ ['ruslan','Ruslan Dorn','rival','Saint Aldric’s','2nd Year · 20','Ironclad',['Honorable','Brawler','Laughs in Fights'],'A 1.95 m Lowtown scholarship kid. His brothers run with Baseline.',1],
+ ['zora','Zora Petrak','rival','Night League','Champion · 22','Impact',['Unregistered','Bets on Herself','Gold Tooth'],'Rules the ring under the Lantern Quarter, and will drag you into her corner whether you like it or not.',1],
+ ['marisol','Marisol Ibarra','rival','Halberd Response','Pro Hero · 26','Sunfire',['Billboard Smile','Exhausted','Funny Off Camera'],'Calder’s favorite hero. She’s about to find out her agency fakes rescues.',1],
+ ['matvei','Matvei Orlan','rival','Valtera','Iron College Captain · 21','Frost Lance',['Disciplined','Sardonic','Curious'],'Sent to assess the anomaly and bring it home. Finds Calder far too interesting.',1],
+ ['cosima','Cosima Bellandi','rival','Aurelle','Solari Idol · 20','Allure',['Stage-Perfect','Lonely','Sweet'],'Turns her ability off around you. Her agency is about to sell her contract to the wrong people.',1],
+ ['larissa','Larissa Mott','faculty','Faculty','Class Zero Homeroom · 29','Classified',['Lazy','Sarcastic','Deadly'],'Survived the Vesper Gate at 17 and volunteered for Class Zero because she knows what you are.'],
+ ['mathis','Mathis Duval','faculty','Faculty','Combat · 34','Undisclosed',['Stern','Fair','Dry Humor'],'Six a.m. drills. His old unit was left behind in Dravna, and he knows exactly who gave the order.'],
+ ['florian','Florian Achterberg','faculty','Faculty','Ability Theory · 46','Resonance',['Charming','Unhurried','Gossip'],'Hears abilities like music. Helped build Class Zero and regrets it, and he’ll tell you everything if you ask right.'],
+ ['marlene','Dr. Marlene Albrecht','faculty','Faculty','Physician · 31','Undisclosed',['Clinical','Flirtatious','Curious'],'Books you for a lot of “follow-ups”. Her research money comes from Kroll.'],
+ ['adele','Adele Strand','faculty','Headmistress','Kestrel Academy · 52','Undisclosed',['Strategic','Composed','Knows More'],'Built Class Zero on purpose, twenty years ago. Runs Kestrel like a chessboard.',0,1],
+ ['viktor','Viktor Grimm','shadow','Ninth Office','Field Agent · 44','Unknown',['Polite','Patient','Relentless'],'Catalogs dangerous things. His orders are to take Class Zero into custody before Zero Hour.',0,1],
+ ['livia','Livia Crane','shadow','Ninth Office','Analyst · 28','Afterimage',['Espresso','Honest Liar','Leaker'],'Grimm’s partner. She’s found records of Class Zero students who were “relocated”, and she’s leaking them.',1],
+ ['severin','Severin Reznik','shadow','Hollow Hand','Recruiter · 30','Shadow',['Smooth','Patient','Dangerous'],'Beautiful suits, a cracked porcelain half-mask, and a Class Zero file of his own from eleven years ago.',0,1],
+ ['marek','Marek Sandor','shadow','Baseline','Leader · 33','Unawakened',['Rally Voice','Half Right','Rolled Sleeves'],'Wants votes, not blood. Hasn’t worked out yet where his money comes from.',1,1],
+ ['mother','Mother','shadow','Hollow Hand','Leader · ??','Hollow',['Faceless','Music Boxes','Patient'],'Nobody has seen her face. She wants Class Zero, and she has wanted it for a long time.',1,1],
+];
+const G=[['all','Everyone'],['zero','Class Zero'],['elite','Kestrel'],['rival','Rivals & abroad'],['faculty','Faculty'],['shadow','The shadows']];
+const pic=c=>(c[8]?N:O)+c[0]+'.webp';
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),dlg=document.getElementById('dlg');
+let cur='all';
+tabs.innerHTML=G.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l} <span style="opacity:.6">${k==='all'?C.length:C.filter(c=>c[2]===k).length}</span></button>`).join('');
+const draw=()=>{grid.innerHTML=C.filter(c=>cur==='all'||c[2]===cur).map(c=>`<button class="card" type="button" data-k="${c[0]}" aria-label="Open ${c[1]}'s file"><div class="pic"><img src="${pic(c)}" alt="" loading="lazy"><span class="tag">${c[3]}</span>${c[8]?'<span class="new">NEW</span>':''}${c[9]?'<span class="hm">HARD MODE</span>':''}</div><div class="tx"><h3>${c[1]}</h3><div class="ab">${c[5]}</div><p class="ln">${c[4]}</p></div></button>`).join('')};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const seal=(t,h)=>`<div class="slot"><div class="th"><span class="stamp">SEALED</span></div><div><b>${t}</b><small>${h}</small></div></div>`;
+const show=c=>{
+ dlg.innerHTML=`<div class="dz"><img src="${pic(c)}" alt="${c[1]}"><button class="x" type="button" id="dx" aria-label="Close">×</button></div><div class="db"><div><h2 id="dn">${c[1]}</h2><div class="meta"><b>${c[3]}</b> · ${c[4]} · Ability: <b>${c[5]}</b></div><p>${c[7]}</p><div class="traits">${c[6].map(t=>`<span>${t}</span>`).join('')}</div>${c[9]?'<p class="mute" style="margin-top:14px;font-size:14px"><b style="color:var(--red)">Hard mode.</b> Half-speed Affinity, and they will test you first.</p>':''}</div><div class="slots"><div class="slot"><div class="th"><img src="${pic(c)}" alt=""></div><div><b>Registry photo</b><small class="open">Open</small></div></div>${seal('In action','Opens when you see them fight')}${seal('Glam','Opens when you get close · 18+')}</div></div>`;
+ dlg.showModal();document.getElementById('dx').addEventListener('click',()=>dlg.close());
+};
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(C.find(c=>c[0]===b.dataset.k))});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+draw();
+
+const E=[
+ ['unbound','Unbound','SSR','Break the seal where everyone can see.','Beyond route · Turn 40+'],
+ ['rewritten','Rewritten','SSR','This time, you know how it ends.','Free Start, Returned · Turn 50+'],
+ ['breach-sealed','Zero Hour','SSR','Eight fragments. One choice.','Turn 60+'],
+ ['@concord','Concord Champions','SR','Five nations. One podium.','Turn 50+'],
+ ['hollow-hand','Mother Falls','SR','Every family has a secret.','Turn 45+'],
+ ['heart-of-class-zero','Heart of Class Zero','R','Why choose just one?','Turn 40+'],
+ ['top-class','Top Class','R','Make the worst class the best.','Turn 40+'],
+ ['ninth-office','Ninth Office Recruit','R','The office that doesn’t exist is hiring.','Turn 40+'],
+ ['devoted','Devoted','R','Someone has been waiting to say it.','Turn 30+'],
+ ['hollow-hand-s-heir','Mother’s Heir','N','Some offers come from the dark.','Turn 40+'],
+ ['expelled','Expelled','N','Even Class Zero has limits.','Turn 20+'],
+];
+const RC={SSR:'var(--red)',SR:'var(--gold)',R:'var(--teal)',N:'var(--mute)'};
+document.getElementById('ends').innerHTML=E.map(([k,n,r,h,t])=>`<div class="end panel" style="--rc:${RC[r]}"><div class="im"><img src="${k[0]==='@'?'img/end-concord.webp':O+'end/'+k+'.webp'}" alt="" loading="lazy"><span class="stamp">SEALED</span></div><div><span class="r">${r}</span><h3>${n}</h3><q>${h}</q><span class="t">${t}</span></div></div>`).join('');
+
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('nav a.l')];
+const route=()=>{let h=location.hash.slice(1);if(!pages.some(p=>p.dataset.page===h))h='home';
+ pages.forEach(p=>p.hidden=p.dataset.page!==h);links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(dlg.open)dlg.close();window.scrollTo(0,0);setTimeout(mark,30)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+const mark=()=>{if(RM)return;document.querySelectorAll('.page:not([hidden]) :is(.panel,.card,.places figure,.map)').forEach(el=>{if(!el.classList.contains('mat')){el.classList.add('mat');io.observe(el)}})};
+new MutationObserver(mark).observe(grid,{childList:true});
+addEventListener('hashchange',route);route();
+
+/* the broken seal: crimson embers rise; near the cursor, hairline fractures light up and spread */
+if(!RM){const cv=document.getElementById('fx'),x=cv.getContext('2d');let W,H;const D=Math.min(devicePixelRatio||1,2),M={x:-1e4,y:-1e4};
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)};size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY});document.addEventListener('pointerleave',()=>{M.x=M.y=-1e4});
+const P=Array.from({length:Math.round(Math.min(90,W*H/16000))},()=>({x:Math.random()*W,y:Math.random()*H,vy:-.15-Math.random()*.45,vx:(Math.random()-.5)*.15,r:.6+Math.random()*1.7,a:.2+Math.random()*.5,t:Math.random()*6,c:Math.random()<.75?'232,52,74':'226,189,105'}));
+let F=[],last=0;
+const frac=(sx,sy)=>{const pts=[[sx,sy]];let a=Math.random()*6.28,px=sx,py=sy;for(let i=0;i<9;i++){a+=(Math.random()-.5)*1.3;const l=10+Math.random()*22;px+=Math.cos(a)*l;py+=Math.sin(a)*l;pts.push([px,py])}F.push({pts,t:0,life:70+Math.random()*50})};
+const tick=now=>{x.clearRect(0,0,W,H);
+ if(M.x>-1e3&&now-last>380&&F.length<14){frac(M.x+(Math.random()-.5)*60,M.y+(Math.random()-.5)*60);last=now}
+ else if(now-last>3200){frac(Math.random()*W,Math.random()*H);last=now}
+ F=F.filter(f=>++f.t<f.life);for(const f of F){const k=f.t/f.life,n=Math.max(2,Math.ceil(f.pts.length*Math.min(1,k*3))),al=k<.3?1:1-(k-.3)/.7;x.beginPath();f.pts.slice(0,n).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.lineJoin='round';x.strokeStyle=`rgba(232,52,74,${al*.22})`;x.lineWidth=6;x.stroke();x.strokeStyle=`rgba(255,190,198,${al*.75})`;x.lineWidth=1.1;x.stroke()}
+ for(const p of P){const dx=M.x-p.x,dy=M.y-p.y,d2=dx*dx+dy*dy;if(d2<25000&&d2>40){const f=-.02/Math.sqrt(d2);p.vx+=dx*f;p.vy+=dy*f}
+  p.vx*=.98;p.vy=p.vy*.99-.003;p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=H+10;p.x=Math.random()*W;p.vy=-.15-Math.random()*.45}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+  p.t+=.05;const a=p.a*(.55+.45*Math.sin(p.t));x.fillStyle=`rgba(${p.c},${a})`;x.shadowColor=`rgba(${p.c},${a})`;x.shadowBlur=10;x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}
+ x.shadowBlur=0;if(!document.hidden)requestAnimationFrame(tick)};
+requestAnimationFrame(tick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(tick)})}
+}
+</script>
+</body>
+</html>
