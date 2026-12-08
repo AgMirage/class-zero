@@ -372,8 +372,8 @@ dialog::backdrop{background:rgba(4,3,6,.8)}
 <section class="band">
   <div class="wrap">
     <span class="kick">Endings</span>
-    <h2>Eleven ways it can end</h2>
-    <p class="lede" style="margin-top:14px">Rarest first. The art stays sealed until you earn it.</p>
+    <h2>Fourteen ways it can end</h2>
+    <p class="lede" style="margin-top:14px">Rarest first. Three of them only exist in Free Start. The art stays sealed until you earn it.</p>
     <div class="ends" id="ends"></div>
   </div>
 </section>
@@ -453,10 +453,13 @@ const E=[
  ['ninth-office','Ninth Office Recruit','R','The office that doesn’t exist is hiring.','Turn 40+'],
  ['devoted','Devoted','R','Someone has been waiting to say it.','Turn 30+'],
  ['hollow-hand-s-heir','Mother’s Heir','N','Some offers come from the dark.','Turn 40+'],
+ ['#night-league-champion','Night League Champion','R','Nobody keeps the belt for long.','Free Start only · Turn 40+'],
+ ['#aurelle-star','Aurelle Star','R','The whole city knows your name.','Free Start only · Turn 40+'],
+ ['#defect-to-valtera','Defect to Valtera','N','Some doors only open one way.','Free Start only · Turn 40+'],
  ['expelled','Expelled','N','Even Class Zero has limits.','Turn 20+'],
 ];
 const RC={SSR:'var(--red)',SR:'var(--gold)',R:'var(--teal)',N:'var(--mute)'};
-document.getElementById('ends').innerHTML=E.map(([k,n,r,h,t])=>`<div class="end panel" style="--rc:${RC[r]}"><div class="im"><img src="${k[0]==='@'?'img/end-concord.webp':O+'end/'+k+'.webp'}" alt="" loading="lazy"><span class="stamp">SEALED</span></div><div><span class="r">${r}</span><h3>${n}</h3><q>${h}</q><span class="t">${t}</span></div></div>`).join('');
+document.getElementById('ends').innerHTML=E.map(([k,n,r,h,t])=>`<div class="end panel" style="--rc:${RC[r]}"><div class="im"><img src="${k[0]==='@'?'img/end-concord.webp':k[0]==='#'?'img/endfull/'+k.slice(1)+'.jpg':O+'end/'+k+'.webp'}" alt="" loading="lazy"><span class="stamp">SEALED</span></div><div><span class="r">${r}</span><h3>${n}</h3><q>${h}</q><span class="t">${t}</span></div></div>`).join('');
 
 const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('nav a.l')];
 const route=()=>{let h=location.hash.slice(1);if(!pages.some(p=>p.dataset.page===h))h='home';
