@@ -10,10 +10,18 @@
 <h2>Misfits</h2><div class="row"><div class="c"><div class="n" id="m-visitors">…</div><div class="l">people (first visits)</div></div><div class="c"><div class="n" id="m-visits">…</div><div class="l">visits</div></div></div>
 <div class="tabs" id="m-tabs"></div>
 <p>Counting started Dec 13, 2026. This browser is now marked as yours, so your own visits don't count.</p></div>
+<script>
+/* The counter service allows ~30 requests per few seconds: queue requests, pace them, retry when it says "too many". */
+var __abQ=[],__abBusy=false;
+function __abPump(){if(__abBusy||!__abQ.length)return;__abBusy=true;var it=__abQ.shift();
+  fetch(it.u).then(function(r){if(r.status===429){__abQ.unshift(it);setTimeout(function(){__abBusy=false;__abPump();},3000);return;}it.ok(r);setTimeout(function(){__abBusy=false;__abPump();},380);})
+  .catch(function(e){it.no(e);setTimeout(function(){__abBusy=false;__abPump();},380);});}
+function abFetch(u){return new Promise(function(ok,no){__abQ.push({u:u,ok:ok,no:no});__abPump();});}
+</script>
 <script>try{localStorage.setItem('czOwner','1');}catch(e){}
 [['u','agmirage-unsealed'],['m','agmirage-misfits']].forEach(function(p){['visitors','visits'].forEach(function(k){
-fetch('https://abacus.jasoncameron.dev/get/'+p[1]+'/'+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){document.getElementById(p[0]+'-'+k).textContent=(j&&j.value)||0;}).catch(function(){document.getElementById(p[0]+'-'+k).textContent='0';});});});
+abFetch('https://abacus.jasoncameron.dev/get/'+p[1]+'/'+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){document.getElementById(p[0]+'-'+k).textContent=(j&&j.value)||0;}).catch(function(){document.getElementById(p[0]+'-'+k).textContent='0';});});});
 var T={u:['home','play','year','cast','world','endings'],m:['home','enroll','cast','world','footage','endings']},NS={u:'agmirage-unsealed',m:'agmirage-misfits'},NM={home:'Home',play:'How to play',enroll:'How to play',year:'The year',cast:'The cast',world:'The world',footage:'Footage',endings:'Endings'};
 Object.keys(T).forEach(function(p){var box=document.getElementById(p+'-tabs');box.innerHTML='<div style="width:100%;opacity:.6;font-size:12px;text-transform:uppercase;letter-spacing:.04em">Tab opens (once per visit)</div>'+T[p].map(function(t){return '<span>'+NM[t]+'<b id="'+p+'-t-'+t+'">…</b></span>';}).join('');
-T[p].forEach(function(t){fetch('https://abacus.jasoncameron.dev/get/'+NS[p]+'/t-'+t).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){document.getElementById(p+'-t-'+t).textContent=(j&&j.value)||0;}).catch(function(){document.getElementById(p+'-t-'+t).textContent='0';});});});
+T[p].forEach(function(t){abFetch('https://abacus.jasoncameron.dev/get/'+NS[p]+'/t-'+t).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){document.getElementById(p+'-t-'+t).textContent=(j&&j.value)||0;}).catch(function(){document.getElementById(p+'-t-'+t).textContent='0';});});});
 </script></body></html>
