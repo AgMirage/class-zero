@@ -3,12 +3,17 @@
 <title>Class Zero site stats</title>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d1117;color:#eef2f7;font-family:system-ui,-apple-system,sans-serif}
 .box{text-align:center;padding:32px;max-width:760px}h1{font-size:18px;font-weight:600;opacity:.7;margin:0 0 24px}h2{font-size:15px;font-weight:600;opacity:.8;margin:26px 0 12px}
-.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.c{background:#18202b;border-radius:14px;padding:20px 28px;min-width:140px}.n{font-size:40px;font-weight:700}.l{font-size:14px;opacity:.7;margin-top:4px}p{font-size:13px;opacity:.55;margin-top:24px}</style></head>
+.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.c{background:#18202b;border-radius:14px;padding:20px 28px;min-width:140px}.n{font-size:40px;font-weight:700}.l{font-size:14px;opacity:.7;margin-top:4px}p{font-size:13px;opacity:.55;margin-top:24px}.tabs{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:14px}.tabs span{background:#18202b;border-radius:8px;padding:6px 12px}.tabs b{margin-left:6px}</style></head>
 <body><div class="box"><h1>Class Zero site stats</h1>
 <h2>Unsealed</h2><div class="row"><div class="c"><div class="n" id="u-visitors">…</div><div class="l">people (first visits)</div></div><div class="c"><div class="n" id="u-visits">…</div><div class="l">visits</div></div></div>
+<div class="tabs" id="u-tabs"></div>
 <h2>Misfits</h2><div class="row"><div class="c"><div class="n" id="m-visitors">…</div><div class="l">people (first visits)</div></div><div class="c"><div class="n" id="m-visits">…</div><div class="l">visits</div></div></div>
+<div class="tabs" id="m-tabs"></div>
 <p>Counting started Dec 13, 2026. This browser is now marked as yours, so your own visits don't count.</p></div>
 <script>try{localStorage.setItem('czOwner','1');}catch(e){}
 [['u','agmirage-unsealed'],['m','agmirage-misfits']].forEach(function(p){['visitors','visits'].forEach(function(k){
 fetch('https://abacus.jasoncameron.dev/get/'+p[1]+'/'+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){document.getElementById(p[0]+'-'+k).textContent=(j&&j.value)||0;}).catch(function(){document.getElementById(p[0]+'-'+k).textContent='0';});});});
+var T={u:['home','play','year','cast','world','endings'],m:['home','enroll','cast','world','footage','endings']},NS={u:'agmirage-unsealed',m:'agmirage-misfits'},NM={home:'Home',play:'How to play',enroll:'How to play',year:'The year',cast:'The cast',world:'The world',footage:'Footage',endings:'Endings'};
+Object.keys(T).forEach(function(p){var box=document.getElementById(p+'-tabs');box.innerHTML='<div style="width:100%;opacity:.6;font-size:12px;text-transform:uppercase;letter-spacing:.04em">Tab opens (once per visit)</div>'+T[p].map(function(t){return '<span>'+NM[t]+'<b id="'+p+'-t-'+t+'">…</b></span>';}).join('');
+T[p].forEach(function(t){fetch('https://abacus.jasoncameron.dev/get/'+NS[p]+'/t-'+t).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){document.getElementById(p+'-t-'+t).textContent=(j&&j.value)||0;}).catch(function(){document.getElementById(p+'-t-'+t).textContent='0';});});});
 </script></body></html>

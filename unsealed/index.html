@@ -494,7 +494,7 @@ requestAnimationFrame(tick);document.addEventListener('visibilitychange',()=>{if
 /* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped once she opens stats.html. */
 (function(){try{if(localStorage.getItem('czOwner'))return;var B='https://abacus.jasoncameron.dev/hit/agmirage-unsealed/';var hit=function(k){fetch(B+k).catch(function(){});};
 if(!sessionStorage.getItem('agmirage-unsealedV')){sessionStorage.setItem('agmirage-unsealedV','1');hit('visits');}
-if(!localStorage.getItem('agmirage-unsealedS')){localStorage.setItem('agmirage-unsealedS','1');hit('visitors');}}catch(e){}})();
+if(!localStorage.getItem('agmirage-unsealedS')){localStorage.setItem('agmirage-unsealedS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='agmirage-unsealedT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
 </script>
 </body>
 </html>
