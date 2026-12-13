@@ -6,8 +6,10 @@
 .row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.c{background:#18202b;border-radius:14px;padding:20px 28px;min-width:140px}.n{font-size:40px;font-weight:700}.l{font-size:14px;opacity:.7;margin-top:4px}p{font-size:13px;opacity:.55;margin-top:24px}.tabs{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:14px}.tabs span{background:#18202b;border-radius:8px;padding:6px 12px}.tabs b{margin-left:6px}</style></head>
 <body><div class="box"><h1>Class Zero site stats</h1>
 <h2>Unsealed</h2><div class="row"><div class="c"><div class="n" id="u-visitors">…</div><div class="l">people (first visits)</div></div><div class="c"><div class="n" id="u-visits">…</div><div class="l">visits</div></div></div>
+<div class="tabs" id="u-from"></div>
 <div class="tabs" id="u-tabs"></div>
 <h2>Misfits</h2><div class="row"><div class="c"><div class="n" id="m-visitors">…</div><div class="l">people (first visits)</div></div><div class="c"><div class="n" id="m-visits">…</div><div class="l">visits</div></div></div>
+<div class="tabs" id="m-from"></div>
 <div class="tabs" id="m-tabs"></div>
 <p>Counting started Dec 13, 2026. This browser is now marked as yours, so your own visits don't count.</p></div>
 <script>
@@ -19,6 +21,8 @@ function __abPump(){if(__abBusy||!__abQ.length)return;__abBusy=true;var it=__abQ
 function abFetch(u){return new Promise(function(ok,no){__abQ.push({u:u,ok:ok,no:no});__abPump();});}
 </script>
 <script>try{localStorage.setItem('czOwner','1');}catch(e){}
+(function(){var F=[['ooc','OOC'],['discord','Discord'],['search','Search'],['other','Other sites'],['direct','No link info']],o=[],n=0;F.forEach(function(f,i){abFetch('https://abacus.jasoncameron.dev/get/agmirage-unsealed/from-'+f[0]).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){o[i]=f[1]+': <b>'+((j&&j.value)||0)+'</b>';}).catch(function(){o[i]=f[1]+': <b>0</b>';}).then(function(){if(++n===F.length)document.getElementById('u-from').innerHTML='<span style="opacity:.6;font-size:12px">Where visits came from (since Dec 13)</span><br>'+o.join(' &nbsp;·&nbsp; ');});});})();
+(function(){var F=[['ooc','OOC'],['discord','Discord'],['search','Search'],['other','Other sites'],['direct','No link info']],o=[],n=0;F.forEach(function(f,i){abFetch('https://abacus.jasoncameron.dev/get/agmirage-misfits/from-'+f[0]).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){o[i]=f[1]+': <b>'+((j&&j.value)||0)+'</b>';}).catch(function(){o[i]=f[1]+': <b>0</b>';}).then(function(){if(++n===F.length)document.getElementById('m-from').innerHTML='<span style="opacity:.6;font-size:12px">Where visits came from (since Dec 13)</span><br>'+o.join(' &nbsp;·&nbsp; ');});});})();
 [['u','agmirage-unsealed'],['m','agmirage-misfits']].forEach(function(p){['visitors','visits'].forEach(function(k){
 abFetch('https://abacus.jasoncameron.dev/get/'+p[1]+'/'+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){document.getElementById(p[0]+'-'+k).textContent=(j&&j.value)||0;}).catch(function(){document.getElementById(p[0]+'-'+k).textContent='0';});});});
 var T={u:['home','play','year','cast','world','endings'],m:['home','enroll','cast','world','footage','endings']},NS={u:'agmirage-unsealed',m:'agmirage-misfits'},NM={home:'Home',play:'How to play',enroll:'How to play',year:'The year',cast:'The cast',world:'The world',footage:'Footage',endings:'Endings'};
