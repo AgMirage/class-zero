@@ -490,5 +490,11 @@ requestAnimationFrame(tick);document.addEventListener('visibilitychange',()=>{if
 }
 </script>
 <script>(()=>{const v=document.getElementById('xlv'),b=document.querySelector('.xsnd');if(!v||!b)return;b.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted)v.play();b.setAttribute('aria-pressed',String(!v.muted));b.textContent=v.muted?'Sound off':'Sound on'})})();</script>
+<script>
+/* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped once she opens stats.html. */
+(function(){try{if(localStorage.getItem('czOwner'))return;var B='https://abacus.jasoncameron.dev/hit/agmirage-unsealed/';var hit=function(k){fetch(B+k).catch(function(){});};
+if(!sessionStorage.getItem('agmirage-unsealedV')){sessionStorage.setItem('agmirage-unsealedV','1');hit('visits');}
+if(!localStorage.getItem('agmirage-unsealedS')){localStorage.setItem('agmirage-unsealedS','1');hit('visitors');}}catch(e){}})();
+</script>
 </body>
 </html>

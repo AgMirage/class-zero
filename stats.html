@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Class Zero site stats</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d1117;color:#eef2f7;font-family:system-ui,-apple-system,sans-serif}
+.box{text-align:center;padding:32px;max-width:760px}h1{font-size:18px;font-weight:600;opacity:.7;margin:0 0 24px}h2{font-size:15px;font-weight:600;opacity:.8;margin:26px 0 12px}
+.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.c{background:#18202b;border-radius:14px;padding:20px 28px;min-width:140px}.n{font-size:40px;font-weight:700}.l{font-size:14px;opacity:.7;margin-top:4px}p{font-size:13px;opacity:.55;margin-top:24px}</style></head>
+<body><div class="box"><h1>Class Zero site stats</h1>
+<h2>Unsealed</h2><div class="row"><div class="c"><div class="n" id="u-visitors">…</div><div class="l">people (first visits)</div></div><div class="c"><div class="n" id="u-visits">…</div><div class="l">visits</div></div></div>
+<h2>Misfits</h2><div class="row"><div class="c"><div class="n" id="m-visitors">…</div><div class="l">people (first visits)</div></div><div class="c"><div class="n" id="m-visits">…</div><div class="l">visits</div></div></div>
+<p>Counting started Dec 13, 2026. This browser is now marked as yours, so your own visits don't count.</p></div>
+<script>try{localStorage.setItem('czOwner','1');}catch(e){}
+[['u','agmirage-unsealed'],['m','agmirage-misfits']].forEach(function(p){['visitors','visits'].forEach(function(k){
+fetch('https://abacus.jasoncameron.dev/get/'+p[1]+'/'+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){document.getElementById(p[0]+'-'+k).textContent=(j&&j.value)||0;}).catch(function(){document.getElementById(p[0]+'-'+k).textContent='0';});});});
+</script></body></html>

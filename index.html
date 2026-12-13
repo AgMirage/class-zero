@@ -486,5 +486,11 @@ exs.forEach(x=>exo.observe(x.v));
 addEventListener('hashchange',()=>{if(location.hash.slice(1)!=='home'&&location.hash)exs.forEach(x=>{mute(x);x.v.pause()})});
 }
 </script>
+<script>
+/* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped once she opens stats.html. */
+(function(){try{if(localStorage.getItem('czOwner'))return;var B='https://abacus.jasoncameron.dev/hit/agmirage-misfits/';var hit=function(k){fetch(B+k).catch(function(){});};
+if(!sessionStorage.getItem('agmirage-misfitsV')){sessionStorage.setItem('agmirage-misfitsV','1');hit('visits');}
+if(!localStorage.getItem('agmirage-misfitsS')){localStorage.setItem('agmirage-misfitsS','1');hit('visitors');}}catch(e){}})();
+</script>
 </body>
 </html>
