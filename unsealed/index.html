@@ -416,7 +416,7 @@ dialog::backdrop{background:rgba(4,3,6,.8)}
     <div class="gate panel" id="ahGate"><h3>Are you 18 or older?</h3><p>This tab shows the cast in lingerie and suggestive poses. Nothing explicit, but it is not for minors.</p><button class="gb y" type="button" id="ahYes">I'm 18 or older</button><a class="gb" href="#home">Take me back</a></div>
     <div id="ahBody" hidden>
       <div id="ahNew"></div>
-      <h3 style="margin-top:22px">Animated</h3><p class="mute" style="font-size:15px;margin:4px 0 0">Tap to play. Not in the story, only here.</p><div class="clips" id="clips"></div>
+      <h3 style="margin-top:34px">Animated glams</h3><p class="mute" style="font-size:15px;margin:4px 0 0">Tap to play. Silent loops.</p><div class="clips" id="clips"></div>
       <h3 style="margin-top:34px">Stills</h3><div class="tabs" id="ahTabs"></div><div class="ah-grid" id="ahGrid"></div>
     </div>
   </div>
@@ -519,7 +519,7 @@ const hit=k=>{try{window.uzHit&&window.uzHit(k)}catch(e){}};
 const draw=()=>{const L=C.map(c=>c[0]).filter(k=>ahCur==='all'||(ahCur==='m')===MEN.has(k));
  ahTabs.innerHTML=AG.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===ahCur}">${l} <span style="opacity:.6">${C.filter(c=>k==='all'||(k==='m')===MEN.has(c[0])).length}</span></button>`).join('')+'<button type="button" class="rv" data-r="1">Reveal all</button><button type="button" class="rv" data-r="0">Hide all</button>';
  ahGrid.innerHTML=L.map(k=>`<div class="ah${ahAll?' on':''}" data-k="${k}" data-src="after/${k}.jpg" data-n="${nm(k)}" role="button" tabindex="0" aria-label="Reveal ${nm(k)}"><img src="after/th/${k}.jpg" alt="" loading="lazy"><span class="tap">Tap to reveal</span><div class="t"><b>${nm(k)}</b>${sub(k)}</div></div>`).join('')};
-ahTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!==undefined){ahAll=b.dataset.r==='1';document.querySelectorAll('#after-wrap .ah,#ahBody .ah').forEach(a=>a.classList.toggle('on',ahAll));return}ahCur=b.dataset.f;draw()});
+ahTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!==undefined){ahAll=b.dataset.r==='1';document.querySelectorAll('#ahBody .ah').forEach(a=>a.classList.toggle('on',ahAll));return}ahCur=b.dataset.f;draw()});
 const openView=a=>{vl=[...a.parentElement.querySelectorAll('.ah')];vi=vl.indexOf(a);showV()};
 const showV=()=>{const a=vl[vi];view.querySelector('img').src=a.dataset.src;view.querySelector('.cap').textContent=a.dataset.n;a.classList.add('on');view.hidden=false};
 view.addEventListener('click',e=>{if(e.target.closest('.pv')){vi=(vi-1+vl.length)%vl.length;showV()}else if(e.target.closest('.nx')){vi=(vi+1)%vl.length;showV()}else if(e.target.closest('.x')||e.target===view)view.hidden=true});
@@ -538,6 +538,11 @@ body.addEventListener('click',e=>{const c=e.target.closest('.clip');if(!c)return
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopClips()});
 addEventListener('hashchange',()=>{if(location.hash!=='#after'){stopClips();view.hidden=true}});
 window.uzClipHTML=clipHTML;
+const PR=[['vesna-tamsin','Vesna and Tamsin','Lifelong rivals, one foil, no audience.'],['leonore-mireya','Leonore and Mireya','The council stays late.']];
+const NW=[['vesna','Above the city, the ice queen thaws.'],['leonore','The president’s office, after hours.'],['mireya','You’re being written up. Slowly.'],['larissa','Homeroom is dismissed. You aren’t.'],['zora','The champion picks her next fight.'],['yeva','One more encore, just for you.'],['cosima','After the last song, on the rose petals.'],['odette','The house always wins. Tonight, so does she.'],['siena','She already bet on how this ends.']];
+const st=(k,n,t)=>`<div class="ah" data-src="after/new/${k}.jpg" data-n="${n}" role="button" tabindex="0" aria-label="Reveal ${n}"><img src="after/new/th/${k}.jpg" alt="" loading="lazy"><span class="tap">Tap to reveal</span><div class="t"><b>${n}</b>${t}</div></div>`;
+document.getElementById('ahNew').innerHTML=`<h3 style="margin-top:22px">Pairs <span class="chip r" style="font-size:12px;vertical-align:middle;margin-left:6px">New</span></h3><p class="mute" style="font-size:15px;margin:4px 0 0">Two in one frame. Website only. The clips play with sound.</p><div class="clips">${PR.map(([k,n,t])=>clipHTML('n-'+k,n,t,'after/new/'+k,1)).join('')}</div><div class="ah-grid" style="margin-top:14px">${PR.map(([k,n,t])=>st(k,n,t)).join('')}</div>
+<h3 style="margin-top:34px">After dark <span class="chip r" style="font-size:12px;vertical-align:middle;margin-left:6px">New</span></h3><p class="mute" style="font-size:15px;margin:4px 0 0">New, made for this page. Clips play with sound.</p><div class="clips">${NW.map(([k,t])=>clipHTML('n-'+k,nm(k),t,'after/new/'+k,1)).join('')}</div><div class="ah-grid" style="margin-top:14px">${NW.map(([k,t])=>st(k,nm(k),t)).join('')}</div>`;
 const openAH=()=>{gate.hidden=true;body.hidden=false;draw()};
 document.getElementById('ahYes').addEventListener('click',()=>{localStorage.setItem('uz18','1');hit('ah-yes');openAH()});
 if(ok18())openAH();
