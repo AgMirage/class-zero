@@ -471,6 +471,7 @@ const C=[
  ['marek','Marek Sandor','shadow','Baseline','Leader · 33','Unawakened',['Rally Voice','Half Right','Rolled Sleeves'],'Wants votes, not blood. Hasn’t worked out yet where his money comes from.',1,1],
  ['mother','Mother','shadow','Hollow Hand','Leader · ??','Hollow',['Faceless','Music Boxes','Patient'],'Nobody has seen her face. She wants Class Zero, and she has wanted it for a long time.',1,1],
 ];
+window.NQ_CAST=C.map(c=>[c[0],c[1]]);
 const G=[['all','Everyone'],['zero','Class Zero'],['elite','Kestrel'],['rival','Rivals & abroad'],['faculty','Faculty'],['shadow','The shadows']];
 const pic=c=>(c[8]?N:O)+c[0]+'.webp'+(c[0]==='mireya'?'?v=4':'');
 const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),dlg=document.getElementById('dlg');
@@ -584,5 +585,7 @@ if(!sessionStorage.getItem('agmirage-unsealedV')){sessionStorage.setItem('agmira
 if(!localStorage.getItem('agmirage-unsealedS')){localStorage.setItem('agmirage-unsealedS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='agmirage-unsealedT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
 </script>
 <script src="/js/nq-detail.js?v=1" data-ns="agmirage-unsealed" defer></script>
+<script src="/js/nq-poll.js?v=1"></script>
+<script src="/class-zero/unsealed/poll.js?v=1"></script>
 </body>
 </html>
